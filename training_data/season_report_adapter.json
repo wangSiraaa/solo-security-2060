@@ -1,0 +1,633 @@
+{
+  "season_id": "2026-Q4-protection-box-migration",
+  "run_at": "2026-12-03T09:30:00+08:00",
+  "method_selected": "adapter",
+  "selected_by_design": false,
+  "ok": true,
+  "checks": [
+    {
+      "check": "normal_order_completed_with_first_duty_confirmation",
+      "ok": true,
+      "detail": {
+        "ticket_id": "T-NORMAL-OK",
+        "applicant_id": "A-NORMAL-01",
+        "order_id": "O-NORMAL-RECONNECT-OK",
+        "course_id": "COURSE-OLD-RECONNECT",
+        "protocol_id": "new_recertified_tight_v2",
+        "compatibility_verified": true,
+        "confirmation": {
+          "actor_id": "DUTY-01",
+          "actor_role": "first_duty_officer",
+          "credential": "real",
+          "transition_id": "recert-first-duty-real-confirm",
+          "emits": [
+            "first_duty_real_confirmation_verified"
+          ],
+          "verified": true
+        },
+        "hood_ids": [
+          "H0-EXTRA"
+        ],
+        "observables": [
+          "first_duty_real_confirmation_verified",
+          "next_hood_opened",
+          "protection_observation_issued",
+          "specified_training_completed",
+          "training_object_attached"
+        ],
+        "completed_step_count": 5,
+        "status": "completed",
+        "receipt_id": "RCPT-0001",
+        "issued_at": "2026-12-03T09:30:00+08:00"
+      }
+    },
+    {
+      "check": "dual_track_DUAL-A_completed_independently",
+      "ok": true,
+      "detail": {
+        "ticket_id": "T-DUAL-9-A",
+        "applicant_id": "A-DUAL-09",
+        "order_id": "O-DUAL-SIGNED-7",
+        "course_id": "COURSE-DUAL-INDEPENDENT-SIGNED:DUAL-A",
+        "protocol_id": "new_recertified_tight_v2",
+        "compatibility_verified": true,
+        "confirmation": {
+          "actor_id": "DUTY-02",
+          "actor_role": "first_duty_officer",
+          "credential": "real",
+          "transition_id": "recert-first-duty-real-confirm",
+          "emits": [
+            "first_duty_real_confirmation_verified"
+          ],
+          "verified": true
+        },
+        "hood_ids": [
+          "H1"
+        ],
+        "observables": [
+          "first_duty_real_confirmation_verified",
+          "next_hood_opened",
+          "protection_observation_issued",
+          "specified_training_completed",
+          "training_object_attached"
+        ],
+        "completed_step_count": 5,
+        "status": "completed",
+        "receipt_id": "RCPT-0002",
+        "issued_at": "2026-12-03T09:30:00+08:00"
+      }
+    },
+    {
+      "check": "dual_track_DUAL-B_completed_independently",
+      "ok": true,
+      "detail": {
+        "ticket_id": "T-DUAL-9-B",
+        "applicant_id": "A-DUAL-09",
+        "order_id": "O-DUAL-SIGNED-7",
+        "course_id": "COURSE-DUAL-INDEPENDENT-SIGNED:DUAL-B",
+        "protocol_id": "new_recertified_tight_v2",
+        "compatibility_verified": true,
+        "confirmation": {
+          "actor_id": "DUTY-01",
+          "actor_role": "first_duty_officer",
+          "credential": "real",
+          "transition_id": "recert-first-duty-real-confirm",
+          "emits": [
+            "first_duty_real_confirmation_verified"
+          ],
+          "verified": true
+        },
+        "hood_ids": [
+          "H2"
+        ],
+        "observables": [
+          "first_duty_real_confirmation_verified",
+          "next_hood_opened",
+          "protection_observation_issued",
+          "specified_training_completed",
+          "training_object_attached"
+        ],
+        "completed_step_count": 5,
+        "status": "completed",
+        "receipt_id": "RCPT-0003",
+        "issued_at": "2026-12-03T09:30:00+08:00"
+      }
+    },
+    {
+      "check": "inflight_adapter_protocol_compatible",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "check": "inflight_adapter_midstate_has_independent_confirmation_layer",
+      "ok": true,
+      "detail": [
+        "first_duty_confirmed",
+        "a_independent_old_confirmed"
+      ]
+    },
+    {
+      "check": "adapter_reads_old_true_confirmation",
+      "ok": true,
+      "detail": {
+        "actor_id": "DUTY-01",
+        "actor_role": "first_duty_officer",
+        "credential": "real",
+        "verified_at": "2026-12-02T16:20:00+08:00",
+        "observable": "first_duty_real_confirmation_verified",
+        "ledger_ref": "TRAIN-LEDGER-CONF-42",
+        "readable": true
+      }
+    },
+    {
+      "check": "inflight_old_order_completed_via_adapter",
+      "ok": true,
+      "detail": {
+        "ticket_id": "T-INFLIGHT-42",
+        "applicant_id": "A-INFLIGHT-42",
+        "order_id": "O-INFLIGHT-OLD-42",
+        "course_id": "COURSE-OLD-INFLIGHT-MIDWAY:adapter",
+        "protocol_id": "adapter_old_language_v1",
+        "compatibility_verified": true,
+        "confirmation": {
+          "actor_id": "DUTY-01",
+          "actor_role": "first_duty_officer",
+          "credential": "real",
+          "verified_at": "2026-12-02T16:20:00+08:00",
+          "observable": "first_duty_real_confirmation_verified",
+          "ledger_ref": "TRAIN-LEDGER-CONF-42",
+          "readable": true
+        },
+        "hood_ids": [
+          "H1",
+          "H2"
+        ],
+        "observables": [
+          "next_hood_opened",
+          "specified_training_completed"
+        ],
+        "completed_step_count": 2,
+        "status": "completed",
+        "receipt_id": "RCPT-0004",
+        "issued_at": "2026-12-03T09:30:00+08:00"
+      }
+    }
+  ],
+  "timeline": [
+    {
+      "at": "2026-12-03T09:00+08:00",
+      "stage": "complete_contention_free_normal_order",
+      "ticket_id": "T-NORMAL-OK",
+      "hood_id": "H0-EXTRA",
+      "status": "completed",
+      "receipt_id": "RCPT-0001"
+    },
+    {
+      "at": "2026-12-03T09:20+08:00",
+      "stage": "another_signed_practice_consumes_extra_hood",
+      "practice_id": "P-OTHER-SIGNED-13",
+      "hood_id": "H0-EXTRA",
+      "status": "occupied"
+    }
+  ],
+  "conflict_snapshot": {
+    "run_at": "2026-12-03T09:30:00+08:00",
+    "free_hood_ids": [
+      "H1",
+      "H2"
+    ],
+    "occupied_hoods": [
+      {
+        "hood_id": "H0-EXTRA",
+        "status": "occupied",
+        "occupied_by": "P-OTHER-SIGNED-13",
+        "ticket_id": null
+      },
+      {
+        "hood_id": "H1",
+        "status": "free",
+        "occupied_by": null,
+        "ticket_id": null
+      },
+      {
+        "hood_id": "H2",
+        "status": "free",
+        "occupied_by": null,
+        "ticket_id": null
+      }
+    ],
+    "demand": {
+      "dual_signed_order_hoods": 2,
+      "inflight_order_hoods_under_selected_method": 2
+    },
+    "inflight_before_scheduling": {
+      "order_id": "O-INFLIGHT-OLD-42",
+      "ticket_id": "T-INFLIGHT-42",
+      "current_old_state": "first_duty_confirmed",
+      "completed_steps": [
+        "protection_observe",
+        "attach_training_object",
+        "actual_confirm:first_duty_officer:real"
+      ],
+      "remaining_steps": [
+        "open_next_hood",
+        "complete_training"
+      ],
+      "confirmation_readable": true
+    },
+    "dual_before_scheduling": {
+      "order_id": "O-DUAL-SIGNED-7",
+      "signed": true,
+      "tracks": [
+        {
+          "track_id": "DUAL-A",
+          "training_code": "TRAIN-PROT-ALARM",
+          "hood_id": "H1",
+          "status": "pending"
+        },
+        {
+          "track_id": "DUAL-B",
+          "training_code": "TRAIN-HOOD-RESET",
+          "hood_id": "H2",
+          "status": "pending"
+        }
+      ]
+    },
+    "resolution_policy": "先执行必须同时占两罩的已签双轨单并在两轨完成后释放；再用所选方法续走在途老单。罩可复用，因此按时间顺序办理冲突。"
+  },
+  "schedule": [
+    {
+      "at": "2026-12-03T09:35+08:00",
+      "job": "DUAL:DUAL-A",
+      "training_code": "TRAIN-PROT-ALARM",
+      "hood_id": "H1",
+      "confirmation_actor_id": "DUTY-02",
+      "status": "completed",
+      "receipt_id": "RCPT-0002"
+    },
+    {
+      "at": "2026-12-03T09:35+08:00",
+      "job": "DUAL:DUAL-B",
+      "training_code": "TRAIN-HOOD-RESET",
+      "hood_id": "H2",
+      "confirmation_actor_id": "DUTY-01",
+      "status": "completed",
+      "receipt_id": "RCPT-0003"
+    },
+    {
+      "at": "2026-12-03T10:10+08:00",
+      "job": "RELEASE_DUAL_HOODS",
+      "hood_ids": [
+        "H1",
+        "H2"
+      ],
+      "status": "released_for_next_order"
+    },
+    {
+      "at": "2026-12-03T10:15+08:00",
+      "job": "INFLIGHT-OLD-42",
+      "method": "adapter",
+      "hood_ids": [
+        "H1",
+        "H2"
+      ],
+      "status": "completed",
+      "receipt_id": "RCPT-0004"
+    }
+  ],
+  "applicants": [
+    {
+      "applicant_id": "A-NORMAL-01",
+      "name": "可接回老课申请人",
+      "order_id": "O-NORMAL-RECONNECT-OK",
+      "status": "completed",
+      "trainings": [
+        {
+          "course_id": "COURSE-OLD-RECONNECT",
+          "method": "direct_recertified_new_protocol",
+          "hood_id": "H0-EXTRA",
+          "confirmation": {
+            "actor_id": "DUTY-01",
+            "actor_role": "first_duty_officer",
+            "credential": "real",
+            "transition_id": "recert-first-duty-real-confirm",
+            "emits": [
+              "first_duty_real_confirmation_verified"
+            ],
+            "verified": true
+          },
+          "receipt_id": "RCPT-0001",
+          "completed_steps": [
+            "发出保护观察",
+            "接上训练物",
+            "实际确认",
+            "打开下一罩",
+            "完成指定训练"
+          ],
+          "remaining_steps": []
+        }
+      ]
+    },
+    {
+      "applicant_id": "A-INFLIGHT-42",
+      "name": "在途老流程申请人",
+      "order_id": "O-INFLIGHT-OLD-42",
+      "status": "completed",
+      "trainings": [
+        {
+          "course_id": "COURSE-OLD-INFLIGHT-MIDWAY",
+          "method": "adapter",
+          "hood_ids": [
+            "H1",
+            "H2"
+          ],
+          "confirmation": {
+            "actor_id": "DUTY-01",
+            "actor_role": "first_duty_officer",
+            "credential": "real",
+            "verified_at": "2026-12-02T16:20:00+08:00",
+            "observable": "first_duty_real_confirmation_verified",
+            "ledger_ref": "TRAIN-LEDGER-CONF-42",
+            "readable": true
+          },
+          "receipt_id": "RCPT-0004",
+          "completed_steps": [
+            "protection_observe",
+            "attach_training_object",
+            "actual_confirm:first_duty_officer:real",
+            "在末层独立旧确认下打开主罩",
+            "完成适配接走的老课"
+          ],
+          "remaining_steps": []
+        }
+      ]
+    },
+    {
+      "applicant_id": "A-DUAL-09",
+      "name": "双罩独立训练已签单申请人",
+      "order_id": "O-DUAL-SIGNED-7",
+      "status": "completed",
+      "trainings": [
+        {
+          "track_id": "DUAL-A",
+          "course_id": "COURSE-DUAL-INDEPENDENT-SIGNED:DUAL-A",
+          "training_code": "TRAIN-PROT-ALARM",
+          "training_name": "保护观察与报警处置",
+          "hood_id": "H1",
+          "confirmation_actor_id": "DUTY-02",
+          "receipt_id": "RCPT-0002",
+          "completed_steps": [
+            "发出保护观察",
+            "接上训练物",
+            "实际确认",
+            "打开下一罩",
+            "完成指定训练"
+          ],
+          "remaining_steps": []
+        },
+        {
+          "track_id": "DUAL-B",
+          "course_id": "COURSE-DUAL-INDEPENDENT-SIGNED:DUAL-B",
+          "training_code": "TRAIN-HOOD-RESET",
+          "training_name": "罩体开启与训练物复位",
+          "hood_id": "H2",
+          "confirmation_actor_id": "DUTY-01",
+          "receipt_id": "RCPT-0003",
+          "completed_steps": [
+            "发出保护观察",
+            "接上训练物",
+            "实际确认",
+            "打开下一罩",
+            "完成指定训练"
+          ],
+          "remaining_steps": []
+        }
+      ]
+    }
+  ],
+  "resource_final": {
+    "run_at": "2026-12-03T09:30:00+08:00",
+    "hoods": [
+      {
+        "id": "H0-EXTRA",
+        "label": "额外验证罩",
+        "status": "occupied",
+        "ticket_id": null,
+        "occupied_by": "P-OTHER-SIGNED-13"
+      },
+      {
+        "id": "H1",
+        "label": "1号柜罩",
+        "status": "free",
+        "ticket_id": null
+      },
+      {
+        "id": "H2",
+        "label": "2号柜罩",
+        "status": "free",
+        "ticket_id": null
+      }
+    ],
+    "training_objects": [
+      {
+        "id": "OBJ-NORMAL-01",
+        "label": "正常单训练物01",
+        "inserted": true,
+        "ticket_id": "T-NORMAL-OK"
+      },
+      {
+        "id": "OBJ-INFLIGHT-07",
+        "label": "在途老课训练物07",
+        "inserted": true,
+        "ticket_id": "T-INFLIGHT-42"
+      },
+      {
+        "id": "OBJ-DUAL-A-11",
+        "label": "双罩A轨训练物11",
+        "inserted": true,
+        "ticket_id": "T-DUAL-9-A"
+      },
+      {
+        "id": "OBJ-DUAL-B-12",
+        "label": "双罩B轨训练物12",
+        "inserted": true,
+        "ticket_id": "T-DUAL-9-B"
+      }
+    ],
+    "allocations": [
+      {
+        "hood_id": "H0-EXTRA",
+        "ticket_id": "T-NORMAL-OK",
+        "reason": "open:open_next_hood",
+        "allocated_at": "2026-12-03T09:30:00+08:00"
+      },
+      {
+        "hood_id": "H1",
+        "ticket_id": "T-DUAL-9-A",
+        "reason": "open:open_next_hood",
+        "allocated_at": "2026-12-03T09:30:00+08:00"
+      },
+      {
+        "hood_id": "H2",
+        "ticket_id": "T-DUAL-9-B",
+        "reason": "open:open_next_hood",
+        "allocated_at": "2026-12-03T09:30:00+08:00"
+      },
+      {
+        "hood_id": "H2",
+        "ticket_id": "T-INFLIGHT-42",
+        "reason": "adapter_guard_second_hood",
+        "allocated_at": "2026-12-03T09:30:00+08:00"
+      },
+      {
+        "hood_id": "H1",
+        "ticket_id": "T-INFLIGHT-42",
+        "reason": "open:open_next_hood",
+        "allocated_at": "2026-12-03T09:30:00+08:00"
+      }
+    ],
+    "practices": [
+      {
+        "practice_id": "P-OTHER-SIGNED-13",
+        "title": "另一已签练习",
+        "hood_ids": [
+          "H0-EXTRA"
+        ]
+      }
+    ],
+    "receipt_count": 4,
+    "receipt_ids": [
+      "RCPT-0001",
+      "RCPT-0002",
+      "RCPT-0003",
+      "RCPT-0004"
+    ]
+  },
+  "receipts": [
+    {
+      "ticket_id": "T-NORMAL-OK",
+      "applicant_id": "A-NORMAL-01",
+      "order_id": "O-NORMAL-RECONNECT-OK",
+      "course_id": "COURSE-OLD-RECONNECT",
+      "protocol_id": "new_recertified_tight_v2",
+      "compatibility_verified": true,
+      "confirmation": {
+        "actor_id": "DUTY-01",
+        "actor_role": "first_duty_officer",
+        "credential": "real",
+        "transition_id": "recert-first-duty-real-confirm",
+        "emits": [
+          "first_duty_real_confirmation_verified"
+        ],
+        "verified": true
+      },
+      "hood_ids": [
+        "H0-EXTRA"
+      ],
+      "observables": [
+        "first_duty_real_confirmation_verified",
+        "next_hood_opened",
+        "protection_observation_issued",
+        "specified_training_completed",
+        "training_object_attached"
+      ],
+      "completed_step_count": 5,
+      "status": "completed",
+      "receipt_id": "RCPT-0001",
+      "issued_at": "2026-12-03T09:30:00+08:00"
+    },
+    {
+      "ticket_id": "T-DUAL-9-A",
+      "applicant_id": "A-DUAL-09",
+      "order_id": "O-DUAL-SIGNED-7",
+      "course_id": "COURSE-DUAL-INDEPENDENT-SIGNED:DUAL-A",
+      "protocol_id": "new_recertified_tight_v2",
+      "compatibility_verified": true,
+      "confirmation": {
+        "actor_id": "DUTY-02",
+        "actor_role": "first_duty_officer",
+        "credential": "real",
+        "transition_id": "recert-first-duty-real-confirm",
+        "emits": [
+          "first_duty_real_confirmation_verified"
+        ],
+        "verified": true
+      },
+      "hood_ids": [
+        "H1"
+      ],
+      "observables": [
+        "first_duty_real_confirmation_verified",
+        "next_hood_opened",
+        "protection_observation_issued",
+        "specified_training_completed",
+        "training_object_attached"
+      ],
+      "completed_step_count": 5,
+      "status": "completed",
+      "receipt_id": "RCPT-0002",
+      "issued_at": "2026-12-03T09:30:00+08:00"
+    },
+    {
+      "ticket_id": "T-DUAL-9-B",
+      "applicant_id": "A-DUAL-09",
+      "order_id": "O-DUAL-SIGNED-7",
+      "course_id": "COURSE-DUAL-INDEPENDENT-SIGNED:DUAL-B",
+      "protocol_id": "new_recertified_tight_v2",
+      "compatibility_verified": true,
+      "confirmation": {
+        "actor_id": "DUTY-01",
+        "actor_role": "first_duty_officer",
+        "credential": "real",
+        "transition_id": "recert-first-duty-real-confirm",
+        "emits": [
+          "first_duty_real_confirmation_verified"
+        ],
+        "verified": true
+      },
+      "hood_ids": [
+        "H2"
+      ],
+      "observables": [
+        "first_duty_real_confirmation_verified",
+        "next_hood_opened",
+        "protection_observation_issued",
+        "specified_training_completed",
+        "training_object_attached"
+      ],
+      "completed_step_count": 5,
+      "status": "completed",
+      "receipt_id": "RCPT-0003",
+      "issued_at": "2026-12-03T09:30:00+08:00"
+    },
+    {
+      "ticket_id": "T-INFLIGHT-42",
+      "applicant_id": "A-INFLIGHT-42",
+      "order_id": "O-INFLIGHT-OLD-42",
+      "course_id": "COURSE-OLD-INFLIGHT-MIDWAY:adapter",
+      "protocol_id": "adapter_old_language_v1",
+      "compatibility_verified": true,
+      "confirmation": {
+        "actor_id": "DUTY-01",
+        "actor_role": "first_duty_officer",
+        "credential": "real",
+        "verified_at": "2026-12-02T16:20:00+08:00",
+        "observable": "first_duty_real_confirmation_verified",
+        "ledger_ref": "TRAIN-LEDGER-CONF-42",
+        "readable": true
+      },
+      "hood_ids": [
+        "H1",
+        "H2"
+      ],
+      "observables": [
+        "next_hood_opened",
+        "specified_training_completed"
+      ],
+      "completed_step_count": 2,
+      "status": "completed",
+      "receipt_id": "RCPT-0004",
+      "issued_at": "2026-12-03T09:30:00+08:00"
+    }
+  ]
+}

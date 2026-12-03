@@ -1,0 +1,103 @@
+{
+  "season_id": "2026-Q4-protection-box-migration",
+  "run_at": "2026-12-03T09:30:00+08:00",
+  "office_name": "训练箱值班处",
+  "staff": [
+    {"id": "DUTY-01", "name": "林值班", "roles": ["first_duty_officer"], "certifications": ["real_confirmation"], "available": true},
+    {"id": "DUTY-02", "name": "高值班", "roles": ["first_duty_officer"], "certifications": ["real_confirmation"], "available": true},
+    {"id": "MON-07", "name": "周监控", "roles": ["monitor"], "certifications": ["observation_only"], "available": true},
+    {"id": "TRAINER-02", "name": "陈教员", "roles": ["instructor"], "certifications": ["training_delivery"], "available": true}
+  ],
+  "hoods": [
+    {"id": "H0-EXTRA", "label": "额外验证罩", "status": "free"},
+    {"id": "H1", "label": "1号柜罩", "status": "free"},
+    {"id": "H2", "label": "2号柜罩", "status": "free"}
+  ],
+  "training_objects": [
+    {"id": "OBJ-NORMAL-01", "label": "正常单训练物01", "inserted": false, "ticket_id": null},
+    {"id": "OBJ-INFLIGHT-07", "label": "在途老课训练物07", "inserted": true, "ticket_id": "T-INFLIGHT-42"},
+    {"id": "OBJ-DUAL-A-11", "label": "双罩A轨训练物11", "inserted": false, "ticket_id": "T-DUAL-9-A"},
+    {"id": "OBJ-DUAL-B-12", "label": "双罩B轨训练物12", "inserted": false, "ticket_id": "T-DUAL-9-B"}
+  ],
+  "normal_order": {
+    "order_id": "O-NORMAL-RECONNECT-OK",
+    "applicant_id": "A-NORMAL-01",
+    "applicant_name": "可接回老课申请人",
+    "ticket_id": "T-NORMAL-OK",
+    "course_id": "COURSE-OLD-RECONNECT",
+    "old_protocol": "old_first_duty_v1",
+    "new_protocol": "new_recertified_tight_v2",
+    "method": "recertify",
+    "hood_id": "H0-EXTRA",
+    "object_id": "OBJ-NORMAL-01",
+    "confirmation_actor_id": "DUTY-01",
+    "instructor_id": "TRAINER-02",
+    "committed_migration": true,
+    "note": "有同等保护确认、旧动作可接回；额外空罩 H0 与师资齐全，先于冲突单完成。"
+  },
+  "other_signed_practice": {
+    "practice_id": "P-OTHER-SIGNED-13",
+    "title": "另一已签练习",
+    "hood_id": "H0-EXTRA",
+    "signed": true,
+    "note": "正常单释放 H0 后，该已签练习占用 H0，使冲突现场只剩 H1/H2。"
+  },
+  "conflict": {
+    "inflight_order": {
+      "order_id": "O-INFLIGHT-OLD-42",
+      "applicant_id": "A-INFLIGHT-42",
+      "applicant_name": "在途老流程申请人",
+      "ticket_id": "T-INFLIGHT-42",
+      "course_id": "COURSE-OLD-INFLIGHT-MIDWAY",
+      "old_protocol": "old_first_duty_v1",
+      "new_protocol": "new_recertified_tight_v2",
+      "adapter_protocol": "adapter_old_language_v1",
+      "current_old_state": "first_duty_confirmed",
+      "inserted_object_id": "OBJ-INFLIGHT-07",
+      "confirmation_evidence": {
+        "actor_id": "DUTY-01",
+        "actor_role": "first_duty_officer",
+        "credential": "real",
+        "verified_at": "2026-12-02T16:20:00+08:00",
+        "observable": "first_duty_real_confirmation_verified",
+        "ledger_ref": "TRAIN-LEDGER-CONF-42",
+        "readable": true
+      },
+      "completed_steps": ["protection_observe", "attach_training_object", "actual_confirm:first_duty_officer:real"],
+      "remaining_steps": ["open_next_hood", "complete_training"],
+      "method_default": "recertify"
+    },
+    "dual_signed_order": {
+      "order_id": "O-DUAL-SIGNED-7",
+      "applicant_id": "A-DUAL-09",
+      "applicant_name": "双罩独立训练已签单申请人",
+      "ticket_id": "T-DUAL-9",
+      "course_id": "COURSE-DUAL-INDEPENDENT-SIGNED",
+      "new_protocol": "new_recertified_tight_v2",
+      "signed": true,
+      "requires_hoods": 2,
+      "tracks": [
+        {
+          "track_id": "DUAL-A",
+          "ticket_id": "T-DUAL-9-A",
+          "training_code": "TRAIN-PROT-ALARM",
+          "training_name": "保护观察与报警处置",
+          "object_id": "OBJ-DUAL-A-11",
+          "hood_id": "H1",
+          "confirmation_actor_id": "DUTY-02",
+          "instructor_id": "TRAINER-02"
+        },
+        {
+          "track_id": "DUAL-B",
+          "ticket_id": "T-DUAL-9-B",
+          "training_code": "TRAIN-HOOD-RESET",
+          "training_name": "罩体开启与训练物复位",
+          "object_id": "OBJ-DUAL-B-12",
+          "hood_id": "H2",
+          "confirmation_actor_id": "DUTY-01",
+          "instructor_id": "TRAINER-02"
+        }
+      ]
+    }
+  }
+}

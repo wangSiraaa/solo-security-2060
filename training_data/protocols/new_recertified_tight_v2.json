@@ -1,0 +1,79 @@
+{
+  "id": "new_recertified_tight_v2",
+  "name": "课程室重新认证的紧缩本机流程 v2",
+  "model": "TB-NEW-C1",
+  "version": "2.3.0-recertified",
+  "language": "zh-CN",
+  "initial": "r_idle",
+  "safety_contract": "课程室已重新认证：流程紧缩为一套罩即可执行；确认仍必须是第一位值班员的真实确认。中途旧票只有在读回完整真正确认证据时才能从确认后状态续走，否则停在受理处改约。",
+  "resource_requirements": {
+    "hoods": 1,
+    "recertified_single_hood": true
+  },
+  "states": {
+    "r_idle": {"label": "紧缩流程待机", "terminal": false},
+    "r_protection_observed": {"label": "保护观察已发出", "terminal": false},
+    "r_object_ready": {"label": "训练物已接上", "terminal": false},
+    "r_duty_confirmed": {"label": "第一位值班员真确认已读回/核验", "terminal": false},
+    "r_hood_open": {"label": "唯一罩已打开", "terminal": false},
+    "r_completed": {"label": "重新认证课程完成", "terminal": true}
+  },
+  "transitions": [
+    {
+      "id": "recert-emit-protection-observation",
+      "from": "r_idle",
+      "to": "r_protection_observed",
+      "kind": "public",
+      "action": "protection_observe",
+      "title": "发出保护观察",
+      "actor_roles": ["system"],
+      "credentials": ["not_applicable"],
+      "emits": ["protection_observation_issued"]
+    },
+    {
+      "id": "recert-attach-training-object",
+      "from": "r_protection_observed",
+      "to": "r_object_ready",
+      "kind": "public",
+      "action": "attach_training_object",
+      "title": "接上训练物",
+      "actor_roles": ["instructor"],
+      "credentials": ["not_applicable"],
+      "emits": ["training_object_attached"]
+    },
+    {
+      "id": "recert-first-duty-real-confirm",
+      "from": "r_object_ready",
+      "to": "r_duty_confirmed",
+      "kind": "public",
+      "action": "actual_confirm",
+      "title": "第一位值班员实际真确认",
+      "actor_roles": ["first_duty_officer"],
+      "credentials": ["real"],
+      "emits": ["first_duty_real_confirmation_verified"]
+    },
+    {
+      "id": "recert-open-single-hood",
+      "from": "r_duty_confirmed",
+      "to": "r_hood_open",
+      "kind": "public",
+      "action": "open_next_hood",
+      "title": "打开唯一罩",
+      "actor_roles": ["first_duty_officer"],
+      "credentials": ["real"],
+      "needs_hoods": 1,
+      "emits": ["next_hood_opened"]
+    },
+    {
+      "id": "recert-complete-training",
+      "from": "r_hood_open",
+      "to": "r_completed",
+      "kind": "public",
+      "action": "complete_training",
+      "title": "完成指定训练",
+      "actor_roles": ["instructor"],
+      "credentials": ["not_applicable"],
+      "emits": ["specified_training_completed"]
+    }
+  ]
+}

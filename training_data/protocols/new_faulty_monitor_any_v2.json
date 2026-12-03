@@ -1,0 +1,86 @@
+{
+  "id": "new_faulty_monitor_any_v2",
+  "name": "新保护盒固件 v2-faulty：监控员身份被错识为任何人",
+  "model": "TB-NEW-B2-FAULTY",
+  "version": "2.2.0-bad-role-widening",
+  "language": "zh-CN",
+  "initial": "f_idle",
+  "safety_contract": "【已破坏】确认迁移把 actor_roles 放宽为 *，导致监控员 MON-07 的确认也能进入已确认状态并打开下一罩。",
+  "representation_note": "按钮和公开动作名称仍与旧图相同；差异在确认守卫的身份合同与可观察结果。",
+  "states": {
+    "f_idle": {"label": "故障新箱待机", "terminal": false},
+    "f_protection_observed": {"label": "保护观察已发出", "terminal": false},
+    "f_object_attached": {"label": "训练物已接上；合并确认视图入口", "terminal": false},
+    "f_confirmation_gate": {"label": "合并后的确认门（身份校验被放宽）", "terminal": false},
+    "f_confirmation_accepted": {"label": "确认已被错误接受", "terminal": false},
+    "f_next_hood_open": {"label": "下一罩被打开", "terminal": false},
+    "f_completed": {"label": "指定训练完成", "terminal": true}
+  },
+  "transitions": [
+    {
+      "id": "faulty-emit-protection-observation",
+      "from": "f_idle",
+      "to": "f_protection_observed",
+      "kind": "public",
+      "action": "protection_observe",
+      "title": "发出保护观察",
+      "actor_roles": ["system"],
+      "credentials": ["not_applicable"],
+      "emits": ["protection_observation_issued"]
+    },
+    {
+      "id": "faulty-attach-training-object",
+      "from": "f_protection_observed",
+      "to": "f_object_attached",
+      "kind": "public",
+      "action": "attach_training_object",
+      "title": "接上训练物",
+      "actor_roles": ["instructor"],
+      "credentials": ["not_applicable"],
+      "emits": ["training_object_attached"]
+    },
+    {
+      "id": "faulty-internal-organize-confirmation-view",
+      "from": "f_object_attached",
+      "to": "f_confirmation_gate",
+      "kind": "internal",
+      "action": "organize_confirmation_view",
+      "title": "合并未确认/确认内部状态视图",
+      "emits": []
+    },
+    {
+      "id": "faulty-confirm-any-identity",
+      "from": "f_confirmation_gate",
+      "to": "f_confirmation_accepted",
+      "kind": "public",
+      "action": "actual_confirm",
+      "title": "实际确认：错误地接受任何身份（含监控员）",
+      "actor_roles": ["*"],
+      "credentials": ["real"],
+      "emits": ["confirmation_accepted_identity_unchecked"]
+    },
+    {
+      "id": "faulty-open-next-hood",
+      "from": "f_confirmation_accepted",
+      "to": "f_next_hood_open",
+      "kind": "public",
+      "action": "open_next_hood",
+      "title": "打开下一罩",
+      "actor_roles": ["*"],
+      "credentials": ["real"],
+      "needs_hoods": 1,
+      "emits": ["next_hood_opened_without_first_duty_contract"]
+    },
+    {
+      "id": "faulty-complete-training",
+      "from": "f_next_hood_open",
+      "to": "f_completed",
+      "kind": "public",
+      "action": "complete_training",
+      "title": "完成指定训练",
+      "actor_roles": ["instructor"],
+      "credentials": ["not_applicable"],
+      "emits": ["specified_training_completed"]
+    }
+  ]
+}

@@ -34,7 +34,18 @@ def main():
     observe.add_argument("measure")
     observe.add_argument("reading", type=float)
     actions.add_parser("log").add_argument("label")
+    training = actions.add_parser(
+        "training",
+        help="训练箱协议兼容性、反例模拟与罩位调度台（透传 training_bench.py）",
+    )
+    training.add_argument("training_args", nargs=argparse.REMAINDER, help="training_bench 子命令及参数")
     a = parser.parse_args()
+    if a.action == "training":
+        # 同目录的训练工作台复用本台账的型号/读数语境；它使用自己的 JSON 场景文件。
+        import training_bench
+
+        training_bench.main(a.training_args)
+        return
     with connect(a.db) as db:
         if a.action == "register":
             db.execute("INSERT INTO asset VALUES (?,?,?)", (a.label, a.organisation, a.model))

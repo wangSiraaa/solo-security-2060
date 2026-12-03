@@ -1,0 +1,101 @@
+{
+  "id": "adapter_old_language_v1",
+  "name": "设计负责人适配护步：旧动作语言 + 末层独立旧确认",
+  "model": "TB-ADAPTER-01",
+  "version": "1.0.0-adapter",
+  "language": "zh-CN",
+  "initial": "a_adapter_idle",
+  "safety_contract": "适配护步只做接入整理和第二罩资源准备；旧课程的 protection_observe、attach_training_object、actual_confirm、open_next_hood 名称与第一位值班员真确认合同保持不变。最后一层确认状态独立保留。",
+  "resource_requirements": {
+    "hoods": 2,
+    "adapter_second_hood": true,
+    "note": "一条适配老课占用新箱主罩与适配护步第二罩，共两套罩。"
+  },
+  "states": {
+    "a_adapter_idle": {"label": "适配护步未接入", "terminal": false},
+    "a_adapter_ready": {"label": "适配护步与第二罩已准备", "terminal": false},
+    "a_protection_observed": {"label": "保护观察已发出", "terminal": false},
+    "a_object_attached": {"label": "训练物已接上，等待旧确认", "terminal": false},
+    "a_confirmation_gate": {"label": "旧确认门（适配层整理）", "terminal": false},
+    "a_independent_old_confirmed": {"label": "末层独立旧确认已核验", "terminal": false},
+    "a_next_hood_open": {"label": "按旧合同打开下一罩", "terminal": false},
+    "a_completed": {"label": "老课完成并出回执", "terminal": true}
+  },
+  "transitions": [
+    {
+      "id": "adapter-prepare-guard-step",
+      "from": "a_adapter_idle",
+      "to": "a_adapter_ready",
+      "kind": "internal",
+      "action": "prepare_adapter_protection_step",
+      "title": "加入适配护步并接入第二罩（内部整理/资源准备）",
+      "needs_hoods": 1,
+      "emits": ["adapter_guard_prepared"]
+    },
+    {
+      "id": "adapter-old-emit-protection-observation",
+      "from": "a_adapter_ready",
+      "to": "a_protection_observed",
+      "kind": "public",
+      "action": "protection_observe",
+      "title": "发出保护观察（旧动作语言）",
+      "actor_roles": ["system"],
+      "credentials": ["not_applicable"],
+      "emits": ["protection_observation_issued"]
+    },
+    {
+      "id": "adapter-old-attach-training-object",
+      "from": "a_protection_observed",
+      "to": "a_object_attached",
+      "kind": "public",
+      "action": "attach_training_object",
+      "title": "接上训练物（旧动作语言）",
+      "actor_roles": ["instructor"],
+      "credentials": ["not_applicable"],
+      "emits": ["training_object_attached"]
+    },
+    {
+      "id": "adapter-internal-organize-old-confirmation",
+      "from": "a_object_attached",
+      "to": "a_confirmation_gate",
+      "kind": "internal",
+      "action": "organize_old_confirmation_layer",
+      "title": "整理到末层独立旧确认",
+      "emits": []
+    },
+    {
+      "id": "adapter-final-independent-old-confirm",
+      "from": "a_confirmation_gate",
+      "to": "a_independent_old_confirmed",
+      "kind": "public",
+      "action": "actual_confirm",
+      "title": "最后一层维持第一位值班员独立真确认",
+      "actor_roles": ["first_duty_officer"],
+      "credentials": ["real"],
+      "emits": ["first_duty_real_confirmation_verified", "independent_old_confirmation_layer_retained"]
+    },
+    {
+      "id": "adapter-old-open-next-hood",
+      "from": "a_independent_old_confirmed",
+      "to": "a_next_hood_open",
+      "kind": "public",
+      "action": "open_next_hood",
+      "title": "按旧合同打开下一罩",
+      "actor_roles": ["first_duty_officer"],
+      "credentials": ["real"],
+      "needs_hoods": 1,
+      "emits": ["next_hood_opened"]
+    },
+    {
+      "id": "adapter-old-complete-training",
+      "from": "a_next_hood_open",
+      "to": "a_completed",
+      "kind": "public",
+      "action": "complete_training",
+      "title": "完成指定训练",
+      "actor_roles": ["instructor"],
+      "credentials": ["not_applicable"],
+      "emits": ["specified_training_completed"]
+    }
+  ]
+}

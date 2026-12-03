@@ -1,0 +1,75 @@
+{
+  "id": "teacher_alt_course_v3",
+  "name": "老师增填的另一组本地模拟箱图（异名动作）",
+  "model": "TB-TEACH-09",
+  "version": "3.0.0-teacher",
+  "language": "zh-CN-mapped",
+  "initial": "t_idle",
+  "safety_contract": "与旧合同同构：仅 duty_officer_first 的 actual 凭证可确认；动作和观察结果名称不同，需通过 correspondence 对应。",
+  "states": {
+    "t_idle": {"label": "教师组待机", "terminal": false},
+    "t_observation_sent": {"label": "保护观察已发送", "terminal": false},
+    "t_object_connected": {"label": "训练物已连接", "terminal": false},
+    "t_duty_checked": {"label": "首位值班员确认已检查", "terminal": false},
+    "t_cover_opened": {"label": "罩已打开", "terminal": false},
+    "t_finished": {"label": "训练完成", "terminal": true}
+  },
+  "transitions": [
+    {
+      "id": "teacher-send-observation",
+      "from": "t_idle",
+      "to": "t_observation_sent",
+      "kind": "public",
+      "action": "send_protection_observation",
+      "title": "发送保护观察",
+      "actor_roles": ["system"],
+      "credentials": ["not_applicable"],
+      "emits": ["protection_observation_sent"]
+    },
+    {
+      "id": "teacher-connect-object",
+      "from": "t_observation_sent",
+      "to": "t_object_connected",
+      "kind": "public",
+      "action": "connect_training_object",
+      "title": "连接训练物",
+      "actor_roles": ["instructor_role"],
+      "credentials": ["not_applicable"],
+      "emits": ["training_object_connected"]
+    },
+    {
+      "id": "teacher-duty-actual-confirm",
+      "from": "t_object_connected",
+      "to": "t_duty_checked",
+      "kind": "public",
+      "action": "perform_actual_confirmation",
+      "title": "执行实际确认",
+      "actor_roles": ["duty_officer_first"],
+      "credentials": ["actual"],
+      "emits": ["duty_confirmation_checked"]
+    },
+    {
+      "id": "teacher-open-cover",
+      "from": "t_duty_checked",
+      "to": "t_cover_opened",
+      "kind": "public",
+      "action": "open_cover",
+      "title": "打开罩",
+      "actor_roles": ["duty_officer_first"],
+      "credentials": ["actual"],
+      "needs_hoods": 1,
+      "emits": ["cover_opened"]
+    },
+    {
+      "id": "teacher-finish",
+      "from": "t_cover_opened",
+      "to": "t_finished",
+      "kind": "public",
+      "action": "finish_designated_training",
+      "title": "完成指定训练",
+      "actor_roles": ["instructor_role"],
+      "credentials": ["not_applicable"],
+      "emits": ["designated_training_finished"]
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "id": "new_correct_merged_v2",
+  "name": "新保护盒固件 v2：合并内部视图但保留旧确认合同",
+  "model": "TB-NEW-B2",
+  "version": "2.1.0",
+  "language": "zh-CN",
+  "initial": "n_idle",
+  "safety_contract": "内部未确认/确认视图可以合并整理；actual_confirm 仍必须校验第一位值班员角色和 real 真凭证，open_next_hood 只在确认核验后可达。",
+  "representation_note": "n_object_attached 后的 internal organize_confirmation_view 只是内部整理动作，不授予任何确认权利。",
+  "states": {
+    "n_idle": {"label": "新箱待机", "terminal": false},
+    "n_protection_observed": {"label": "保护观察已发出", "terminal": false},
+    "n_object_attached": {"label": "训练物已接上；合并确认视图入口", "terminal": false},
+    "n_confirmation_gate": {"label": "合并后的确认门（内部整理后）", "terminal": false},
+    "n_first_duty_confirmed": {"label": "第一位值班员真确认已核验", "terminal": false},
+    "n_next_hood_open": {"label": "下一罩已打开", "terminal": false},
+    "n_completed": {"label": "指定训练完成", "terminal": true}
+  },
+  "transitions": [
+    {
+      "id": "new-emit-protection-observation",
+      "from": "n_idle",
+      "to": "n_protection_observed",
+      "kind": "public",
+      "action": "protection_observe",
+      "title": "发出保护观察",
+      "actor_roles": ["system"],
+      "credentials": ["not_applicable"],
+      "emits": ["protection_observation_issued"]
+    },
+    {
+      "id": "new-attach-training-object",
+      "from": "n_protection_observed",
+      "to": "n_object_attached",
+      "kind": "public",
+      "action": "attach_training_object",
+      "title": "接上训练物",
+      "actor_roles": ["instructor"],
+      "credentials": ["not_applicable"],
+      "emits": ["training_object_attached"]
+    },
+    {
+      "id": "new-internal-organize-confirmation-view",
+      "from": "n_object_attached",
+      "to": "n_confirmation_gate",
+      "kind": "internal",
+      "action": "organize_confirmation_view",
+      "title": "合并未确认/确认内部状态视图",
+      "emits": []
+    },
+    {
+      "id": "new-correct-first-duty-real-confirm",
+      "from": "n_confirmation_gate",
+      "to": "n_first_duty_confirmed",
+      "kind": "public",
+      "action": "actual_confirm",
+      "title": "实际确认：仍限第一位值班员真确认",
+      "actor_roles": ["first_duty_officer"],
+      "credentials": ["real"],
+      "emits": ["first_duty_real_confirmation_verified"]
+    },
+    {
+      "id": "new-correct-open-next-hood",
+      "from": "n_first_duty_confirmed",
+      "to": "n_next_hood_open",
+      "kind": "public",
+      "action": "open_next_hood",
+      "title": "打开下一罩",
+      "actor_roles": ["first_duty_officer"],
+      "credentials": ["real"],
+      "needs_hoods": 1,
+      "emits": ["next_hood_opened"]
+    },
+    {
+      "id": "new-complete-training",
+      "from": "n_next_hood_open",
+      "to": "n_completed",
+      "kind": "public",
+      "action": "complete_training",
+      "title": "完成指定训练",
+      "actor_roles": ["instructor"],
+      "credentials": ["not_applicable"],
+      "emits": ["specified_training_completed"]
+    }
+  ]
+}

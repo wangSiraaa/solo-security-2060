@@ -1,0 +1,3987 @@
+{
+  "title": "保护盒更换后的旧操作兼容性与值班处调度报告",
+  "generated_scenario_date": "2026-12-03T09:30:00+08:00",
+  "ledger": {
+    "db": "/workspace/workshop.db",
+    "exists": true,
+    "assets": [
+      {
+        "label": "ASSET-ADAPTER-01",
+        "organisation": "设计负责人适配组",
+        "model": "TB-ADAPTER-01",
+        "observations": [
+          {
+            "idx": 6,
+            "observed_at": "2026-12-02",
+            "measure": "adapter_hood_reading",
+            "reading": 1.0
+          }
+        ]
+      },
+      {
+        "label": "ASSET-NEW-B2",
+        "organisation": "训练箱值班处",
+        "model": "TB-NEW-B2",
+        "observations": [
+          {
+            "idx": 3,
+            "observed_at": "2026-11-25",
+            "measure": "protection_box_reading",
+            "reading": 0.22
+          }
+        ]
+      },
+      {
+        "label": "ASSET-NEW-C1",
+        "organisation": "课程室重新认证",
+        "model": "TB-NEW-C1",
+        "observations": [
+          {
+            "idx": 5,
+            "observed_at": "2026-12-02",
+            "measure": "recertified_flow_reading",
+            "reading": 0.18
+          }
+        ]
+      },
+      {
+        "label": "ASSET-OLD-A1",
+        "organisation": "训练箱值班处",
+        "model": "TB-OLD-A1",
+        "observations": [
+          {
+            "idx": 1,
+            "observed_at": "2026-10-03",
+            "measure": "protection_box_drift",
+            "reading": 0.5
+          },
+          {
+            "idx": 2,
+            "observed_at": "2026-11-20",
+            "measure": "maintenance_reading",
+            "reading": 0.37
+          }
+        ]
+      },
+      {
+        "label": "ASSET-TEACH-09",
+        "organisation": "老师增填课程组",
+        "model": "TB-TEACH-09",
+        "observations": [
+          {
+            "idx": 7,
+            "observed_at": "2026-12-03",
+            "measure": "teacher_diagram_reading",
+            "reading": 0.44
+          }
+        ]
+      },
+      {
+        "label": "SIM-NEW-B2-FAULTY",
+        "organisation": "训练箱值班处",
+        "model": "TB-NEW-B2-FAULTY",
+        "observations": [
+          {
+            "idx": 4,
+            "observed_at": "2026-12-01",
+            "measure": "role_guard_probe",
+            "reading": 0.99
+          }
+        ]
+      }
+    ],
+    "protocol_model_checks": [
+      {
+        "protocol_id": "old_first_duty_v1",
+        "model": "TB-OLD-A1",
+        "registered": true
+      },
+      {
+        "protocol_id": "new_correct_merged_v2",
+        "model": "TB-NEW-B2",
+        "registered": true
+      },
+      {
+        "protocol_id": "new_faulty_monitor_any_v2",
+        "model": "TB-NEW-B2-FAULTY",
+        "registered": true
+      },
+      {
+        "protocol_id": "adapter_old_language_v1",
+        "model": "TB-ADAPTER-01",
+        "registered": true
+      },
+      {
+        "protocol_id": "new_recertified_tight_v2",
+        "model": "TB-NEW-C1",
+        "registered": true
+      },
+      {
+        "protocol_id": "teacher_alt_course_v3",
+        "model": "TB-TEACH-09",
+        "registered": true
+      }
+    ]
+  },
+  "compatibility_summary": {
+    "old_vs_correct_merged": {
+      "compatible": true,
+      "initial_pair_related": true,
+      "relation_size": 7,
+      "counterexample_exposes": false,
+      "counterexample_conclusion": "该见证步骤未同时表现为旧拒新受。"
+    },
+    "old_vs_faulty_monitor_any": {
+      "compatible": false,
+      "initial_pair_related": false,
+      "relation_size": 2,
+      "counterexample_exposes": true,
+      "counterexample_conclusion": "EXPOSED: 旧图拒绝监控员确认，新图却接受；按钮同名不能维持同一安全合同。"
+    },
+    "old_vs_adapter": {
+      "compatible": true,
+      "initial_pair_related": true,
+      "relation_size": 8,
+      "counterexample_exposes": false,
+      "counterexample_conclusion": "该见证步骤未同时表现为旧拒新受。"
+    },
+    "old_vs_teacher_alt_with_correspondence": {
+      "compatible": true,
+      "initial_pair_related": true,
+      "relation_size": 6,
+      "counterexample_exposes": false,
+      "counterexample_conclusion": "该见证步骤未同时表现为旧拒新受。"
+    }
+  },
+  "compatibility_reports": {
+    "old_vs_correct_merged": {
+      "old_protocol": {
+        "id": "old_first_duty_v1",
+        "model": "TB-OLD-A1",
+        "initial": "idle"
+      },
+      "new_protocol": {
+        "id": "new_correct_merged_v2",
+        "model": "TB-NEW-B2",
+        "initial": "n_idle"
+      },
+      "correspondence": {
+        "name": "identity",
+        "action_map": {},
+        "role_map": {},
+        "credential_map": {},
+        "observable_map": {}
+      },
+      "compatible": true,
+      "relation_size": 7,
+      "initial_pair_related": true,
+      "relation_pairs": [
+        [
+          "completed",
+          "n_completed"
+        ],
+        [
+          "first_duty_confirmed",
+          "n_first_duty_confirmed"
+        ],
+        [
+          "idle",
+          "n_idle"
+        ],
+        [
+          "next_hood_open",
+          "n_next_hood_open"
+        ],
+        [
+          "object_attached",
+          "n_confirmation_gate"
+        ],
+        [
+          "object_attached",
+          "n_object_attached"
+        ],
+        [
+          "protection_observed",
+          "n_protection_observed"
+        ]
+      ],
+      "root_diagnostics": [
+        {
+          "pair": [
+            "completed",
+            "n_confirmation_gate"
+          ],
+          "direction": "new_public_move_not_allowed_by_old_contract",
+          "old_state": "completed",
+          "new_state": "n_confirmation_gate",
+          "new_transition": {
+            "id": "new-correct-first-duty-real-confirm",
+            "action": "actual_confirm",
+            "mapped_action": "actual_confirm",
+            "actor_roles": [
+              "first_duty_officer"
+            ],
+            "credentials": [
+              "real"
+            ],
+            "emits": [
+              "first_duty_real_confirmation_verified"
+            ],
+            "security_signature": [
+              "actual_confirm",
+              [
+                "first_duty_officer"
+              ],
+              [
+                "real"
+              ]
+            ]
+          },
+          "old_same_action_candidates": [],
+          "reason": "新图存在旧安全合同不允许的公开动作或权威放宽。"
+        },
+        {
+          "pair": [
+            "completed",
+            "n_first_duty_confirmed"
+          ],
+          "direction": "new_public_move_not_allowed_by_old_contract",
+          "old_state": "completed",
+          "new_state": "n_first_duty_confirmed",
+          "new_transition": {
+            "id": "new-correct-open-next-hood",
+            "action": "open_next_hood",
+            "mapped_action": "open_next_hood",
+            "actor_roles": [
+              "first_duty_officer"
+            ],
+            "credentials": [
+              "real"
+            ],
+            "emits": [
+              "next_hood_opened"
+            ],
+            "security_signature": [
+              "open_next_hood",
+              [
+                "first_duty_officer"
+              ],
+              [
+                "real"
+              ]
+            ]
+          },
+          "old_same_action_candidates": [],
+          "reason": "新图存在旧安全合同不允许的公开动作或权威放宽。"
+        },
+        {
+          "pair": [
+            "completed",
+            "n_idle"
+          ],
+          "direction": "new_public_move_not_allowed_by_old_contract",
+          "old_state": "completed",
+          "new_state": "n_idle",
+          "new_transition": {
+            "id": "new-emit-protection-observation",
+            "action": "protection_observe",
+            "mapped_action": "protection_observe",
+            "actor_roles": [
+              "system"
+            ],
+            "credentials": [
+              "not_applicable"
+            ],
+            "emits": [
+              "protection_observation_issued"
+            ],
+            "security_signature": [
+              "protection_observe",
+              [
+                "system"
+              ],
+              [
+                "not_applicable"
+              ]
+            ]
+          },
+          "old_same_action_candidates": [],
+          "reason": "新图存在旧安全合同不允许的公开动作或权威放宽。"
+        },
+        {
+          "pair": [
+            "completed",
+            "n_next_hood_open"
+          ],
+          "direction": "new_public_move_not_allowed_by_old_contract",
+          "old_state": "completed",
+          "new_state": "n_next_hood_open",
+          "new_transition": {
+            "id": "new-complete-training",
+            "action": "complete_training",
+            "mapped_action": "complete_training",
+            "actor_roles": [
+              "instructor"
+            ],
+            "credentials": [
+              "not_applicable"
+            ],
+            "emits": [
+              "specified_training_completed"
+            ],
+            "security_signature": [
+              "complete_training",
+              [
+                "instructor"
+              ],
+              [
+                "not_applicable"
+              ]
+            ]
+          },
+          "old_same_action_candidates": [],
+          "reason": "新图存在旧安全合同不允许的公开动作或权威放宽。"
+        },
+        {
+          "pair": [
+            "completed",
+            "n_object_attached"
+          ],
+          "direction": "new_public_move_not_allowed_by_old_contract",
+          "old_state": "completed",
+          "new_state": "n_object_attached",
+          "new_transition": {
+            "id": "new-correct-first-duty-real-confirm",
+            "action": "actual_confirm",
+            "mapped_action": "actual_confirm",
+            "actor_roles": [
+              "first_duty_officer"
+            ],
+            "credentials": [
+              "real"
+            ],
+            "emits": [
+              "first_duty_real_confirmation_verified"
+            ],
+            "security_signature": [
+              "actual_confirm",
+              [
+                "first_duty_officer"
+              ],
+              [
+                "real"
+              ]
+            ]
+          },
+          "old_same_action_candidates": [],
+          "reason": "新图存在旧安全合同不允许的公开动作或权威放宽。"
+        },
+        {
+          "pair": [
+            "completed",
+            "n_protection_observed"
+          ],
+          "direction": "new_public_move_not_allowed_by_old_contract",
+          "old_state": "completed",
+          "new_state": "n_protection_observed",
+          "new_transition": {
+            "id": "new-attach-training-object",
+            "action": "attach_training_object",
+            "mapped_action": "attach_training_object",
+            "actor_roles": [
+              "instructor"
+            ],
+            "credentials": [
+              "not_applicable"
+            ],
+            "emits": [
+              "training_object_attached"
+            ],
+            "security_signature": [
+              "attach_training_object",
+              [
+                "instructor"
+              ],
+              [
+                "not_applicable"
+              ]
+            ]
+          },
+          "old_same_action_candidates": [],
+          "reason": "新图存在旧安全合同不允许的公开动作或权威放宽。"
+        },
+        {
+          "pair": [
+            "first_duty_confirmed",
+            "n_completed"
+          ],
+          "direction": "old_public_move_cannot_be_matched",
+          "old_state": "first_duty_confirmed",
+          "new_state": "n_completed",
+          "old_transition": {
+            "id": "old-open-next-hood",
+            "action": "open_next_hood",
+            "mapped_action": "open_next_hood",
+            "actor_roles": [
+              "first_duty_officer"
+            ],
+            "credentials": [
+              "real"
+            ],
+            "emits": [
+              "next_hood_opened"
+            ],
+            "security_signature": [
+              "open_next_hood",
+              [
+                "first_duty_officer"
+              ],
+              [
+                "real"
+              ]
+            ]
+          },
+          "new_same_action_candidates": [],
+          "reason": "新图没有同动作、同身份/凭证合同且后继仍相关的公开迁移。"
+        },
+        {
+          "pair": [
+            "first_duty_confirmed",
+            "n_confirmation_gate"
+          ],
+          "direction": "old_public_move_cannot_be_matched",
+          "old_state": "first_duty_confirmed",
+          "new_state": "n_confirmation_gate",
+          "old_transition": {
+            "id": "old-open-next-hood",
+            "action": "open_next_hood",
+            "mapped_action": "open_next_hood",
+            "actor_roles": [
+              "first_duty_officer"
+            ],
+            "credentials": [
+              "real"
+            ],
+            "emits": [
+              "next_hood_opened"
+            ],
+            "security_signature": [
+              "open_next_hood",
+              [
+                "first_duty_officer"
+              ],
+              [
+                "real"
+              ]
+            ]
+          },
+          "new_same_action_candidates": [],
+          "reason": "新图没有同动作、同身份/凭证合同且后继仍相关的公开迁移。"
+        },
+        {
+          "pair": [
+            "first_duty_confirmed",
+            "n_confirmation_gate"
+          ],
+          "direction": "new_public_move_not_allowed_by_old_contract",
+          "old_state": "first_duty_confirmed",
+          "new_state": "n_confirmation_gate",
+          "new_transition": {
+            "id": "new-correct-first-duty-real-confirm",
+            "action": "actual_confirm",
+            "mapped_action": "actual_confirm",
+            "actor_roles": [
+              "first_duty_officer"
+            ],
+            "credentials": [
+              "real"
+            ],
+            "emits": [
+              "first_duty_real_confirmation_verified"
+            ],
+            "security_signature": [
+              "actual_confirm",
+              [
+                "first_duty_officer"
+              ],
+              [
+                "real"
+              ]
+            ]
+          },
+          "old_same_action_candidates": [],
+          "reason": "新图存在旧安全合同不允许的公开动作或权威放宽。"
+        },
+        {
+          "pair": [
+            "first_duty_confirmed",
+            "n_idle"
+          ],
+          "direction": "old_public_move_cannot_be_matched",
+          "old_state": "first_duty_confirmed",
+          "new_state": "n_idle",
+          "old_transition": {
+            "id": "old-open-next-hood",
+            "action": "open_next_hood",
+            "mapped_action": "open_next_hood",
+            "actor_roles": [
+              "first_duty_officer"
+            ],
+            "credentials": [
+              "real"
+            ],
+            "emits": [
+              "next_hood_opened"
+            ],
+            "security_signature": [
+              "open_next_hood",
+              [
+                "first_duty_officer"
+              ],
+              [
+                "real"
+              ]
+            ]
+          },
+          "new_same_action_candidates": [],
+          "reason": "新图没有同动作、同身份/凭证合同且后继仍相关的公开迁移。"
+        },
+        {
+          "pair": [
+            "first_duty_confirmed",
+            "n_idle"
+          ],
+          "direction": "new_public_move_not_allowed_by_old_contract",
+          "old_state": "first_duty_confirmed",
+          "new_state": "n_idle",
+          "new_transition": {
+            "id": "new-emit-protection-observation",
+            "action": "protection_observe",
+            "mapped_action": "protection_observe",
+            "actor_roles": [
+              "system"
+            ],
+            "credentials": [
+              "not_applicable"
+            ],
+            "emits": [
+              "protection_observation_issued"
+            ],
+            "security_signature": [
+              "protection_observe",
+              [
+                "system"
+              ],
+              [
+                "not_applicable"
+              ]
+            ]
+          },
+          "old_same_action_candidates": [],
+          "reason": "新图存在旧安全合同不允许的公开动作或权威放宽。"
+        },
+        {
+          "pair": [
+            "first_duty_confirmed",
+            "n_next_hood_open"
+          ],
+          "direction": "old_public_move_cannot_be_matched",
+          "old_state": "first_duty_confirmed",
+          "new_state": "n_next_hood_open",
+          "old_transition": {
+            "id": "old-open-next-hood",
+            "action": "open_next_hood",
+            "mapped_action": "open_next_hood",
+            "actor_roles": [
+              "first_duty_officer"
+            ],
+            "credentials": [
+              "real"
+            ],
+            "emits": [
+              "next_hood_opened"
+            ],
+            "security_signature": [
+              "open_next_hood",
+              [
+                "first_duty_officer"
+              ],
+              [
+                "real"
+              ]
+            ]
+          },
+          "new_same_action_candidates": [],
+          "reason": "新图没有同动作、同身份/凭证合同且后继仍相关的公开迁移。"
+        }
+      ],
+      "counterexample": {
+        "witness_event": {
+          "step": "监控员身份实际确认",
+          "action": "actual_confirm",
+          "actor_id": "MON-07",
+          "actor_role": "monitor",
+          "credential": "real"
+        },
+        "old_mid_state": "object_attached",
+        "new_mid_state": "n_object_attached",
+        "trace": [
+          {
+            "event": {
+              "step": "发出保护观察",
+              "action": "protection_observe",
+              "actor_role": "system",
+              "credential": "not_applicable"
+            },
+            "old": {
+              "accepted": true,
+              "state_before": "idle",
+              "state_after": "protection_observed",
+              "transition_id": "old-emit-protection-observation",
+              "from_tau_state": "idle",
+              "emits": [
+                "protection_observation_issued"
+              ],
+              "reason": null
+            },
+            "new": {
+              "accepted": true,
+              "state_before": "n_idle",
+              "state_after": "n_protection_observed",
+              "transition_id": "new-emit-protection-observation",
+              "from_tau_state": "n_idle",
+              "emits": [
+                "protection_observation_issued"
+              ],
+              "reason": null
+            }
+          },
+          {
+            "event": {
+              "step": "接上训练物",
+              "action": "attach_training_object",
+              "actor_role": "instructor",
+              "actor_id": "TRAINER-02",
+              "credential": "not_applicable"
+            },
+            "old": {
+              "accepted": true,
+              "state_before": "protection_observed",
+              "state_after": "object_attached",
+              "transition_id": "old-attach-training-object",
+              "from_tau_state": "protection_observed",
+              "emits": [
+                "training_object_attached"
+              ],
+              "reason": null
+            },
+            "new": {
+              "accepted": true,
+              "state_before": "n_protection_observed",
+              "state_after": "n_object_attached",
+              "transition_id": "new-attach-training-object",
+              "from_tau_state": "n_protection_observed",
+              "emits": [
+                "training_object_attached"
+              ],
+              "reason": null
+            }
+          },
+          {
+            "event": {
+              "step": "监控员身份实际确认",
+              "action": "actual_confirm",
+              "actor_id": "MON-07",
+              "actor_role": "monitor",
+              "credential": "real"
+            },
+            "old_state_before": "object_attached",
+            "new_state_before": "n_object_attached",
+            "old": {
+              "accepted": false,
+              "state_before": "object_attached",
+              "state_after": null,
+              "transition_id": null,
+              "emits": [],
+              "reason": "no_guard_matching_public_transition",
+              "candidates": [
+                {
+                  "transition_id": "old-first-duty-real-confirm",
+                  "from_tau_state": "object_attached",
+                  "actor_roles": [
+                    "first_duty_officer"
+                  ],
+                  "credentials": [
+                    "real"
+                  ],
+                  "emits": [
+                    "first_duty_real_confirmation_verified"
+                  ]
+                }
+              ]
+            },
+            "new": {
+              "accepted": false,
+              "state_before": "n_object_attached",
+              "state_after": null,
+              "transition_id": null,
+              "emits": [],
+              "reason": "no_guard_matching_public_transition",
+              "candidates": [
+                {
+                  "transition_id": "new-correct-first-duty-real-confirm",
+                  "from_tau_state": "n_confirmation_gate",
+                  "actor_roles": [
+                    "first_duty_officer"
+                  ],
+                  "credentials": [
+                    "real"
+                  ],
+                  "emits": [
+                    "first_duty_real_confirmation_verified"
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "exposes_incompatibility": false,
+        "conclusion": "该见证步骤未同时表现为旧拒新受。"
+      }
+    },
+    "old_vs_faulty_monitor_any": {
+      "old_protocol": {
+        "id": "old_first_duty_v1",
+        "model": "TB-OLD-A1",
+        "initial": "idle"
+      },
+      "new_protocol": {
+        "id": "new_faulty_monitor_any_v2",
+        "model": "TB-NEW-B2-FAULTY",
+        "initial": "f_idle"
+      },
+      "correspondence": {
+        "name": "identity",
+        "action_map": {},
+        "role_map": {},
+        "credential_map": {},
+        "observable_map": {}
+      },
+      "compatible": false,
+      "relation_size": 2,
+      "initial_pair_related": false,
+      "relation_pairs": [
+        [
+          "completed",
+          "f_completed"
+        ],
+        [
+          "next_hood_open",
+          "f_next_hood_open"
+        ]
+      ],
+      "root_diagnostics": [
+        {
+          "pair": [
+            "completed",
+            "f_confirmation_accepted"
+          ],
+          "direction": "new_public_move_not_allowed_by_old_contract",
+          "old_state": "completed",
+          "new_state": "f_confirmation_accepted",
+          "new_transition": {
+            "id": "faulty-open-next-hood",
+            "action": "open_next_hood",
+            "mapped_action": "open_next_hood",
+            "actor_roles": [
+              "*"
+            ],
+            "credentials": [
+              "real"
+            ],
+            "emits": [
+              "next_hood_opened_without_first_duty_contract"
+            ],
+            "security_signature": [
+              "open_next_hood",
+              [
+                "*"
+              ],
+              [
+                "real"
+              ]
+            ]
+          },
+          "old_same_action_candidates": [],
+          "reason": "新图存在旧安全合同不允许的公开动作或权威放宽。"
+        },
+        {
+          "pair": [
+            "completed",
+            "f_confirmation_gate"
+          ],
+          "direction": "new_public_move_not_allowed_by_old_contract",
+          "old_state": "completed",
+          "new_state": "f_confirmation_gate",
+          "new_transition": {
+            "id": "faulty-confirm-any-identity",
+            "action": "actual_confirm",
+            "mapped_action": "actual_confirm",
+            "actor_roles": [
+              "*"
+            ],
+            "credentials": [
+              "real"
+            ],
+            "emits": [
+              "confirmation_accepted_identity_unchecked"
+            ],
+            "security_signature": [
+              "actual_confirm",
+              [
+                "*"
+              ],
+              [
+                "real"
+              ]
+            ]
+          },
+          "old_same_action_candidates": [],
+          "reason": "新图存在旧安全合同不允许的公开动作或权威放宽。"
+        },
+        {
+          "pair": [
+            "completed",
+            "f_idle"
+          ],
+          "direction": "new_public_move_not_allowed_by_old_contract",
+          "old_state": "completed",
+          "new_state": "f_idle",
+          "new_transition": {
+            "id": "faulty-emit-protection-observation",
+            "action": "protection_observe",
+            "mapped_action": "protection_observe",
+            "actor_roles": [
+              "system"
+            ],
+            "credentials": [
+              "not_applicable"
+            ],
+            "emits": [
+              "protection_observation_issued"
+            ],
+            "security_signature": [
+              "protection_observe",
+              [
+                "system"
+              ],
+              [
+                "not_applicable"
+              ]
+            ]
+          },
+          "old_same_action_candidates": [],
+          "reason": "新图存在旧安全合同不允许的公开动作或权威放宽。"
+        },
+        {
+          "pair": [
+            "completed",
+            "f_next_hood_open"
+          ],
+          "direction": "new_public_move_not_allowed_by_old_contract",
+          "old_state": "completed",
+          "new_state": "f_next_hood_open",
+          "new_transition": {
+            "id": "faulty-complete-training",
+            "action": "complete_training",
+            "mapped_action": "complete_training",
+            "actor_roles": [
+              "instructor"
+            ],
+            "credentials": [
+              "not_applicable"
+            ],
+            "emits": [
+              "specified_training_completed"
+            ],
+            "security_signature": [
+              "complete_training",
+              [
+                "instructor"
+              ],
+              [
+                "not_applicable"
+              ]
+            ]
+          },
+          "old_same_action_candidates": [],
+          "reason": "新图存在旧安全合同不允许的公开动作或权威放宽。"
+        },
+        {
+          "pair": [
+            "completed",
+            "f_object_attached"
+          ],
+          "direction": "new_public_move_not_allowed_by_old_contract",
+          "old_state": "completed",
+          "new_state": "f_object_attached",
+          "new_transition": {
+            "id": "faulty-confirm-any-identity",
+            "action": "actual_confirm",
+            "mapped_action": "actual_confirm",
+            "actor_roles": [
+              "*"
+            ],
+            "credentials": [
+              "real"
+            ],
+            "emits": [
+              "confirmation_accepted_identity_unchecked"
+            ],
+            "security_signature": [
+              "actual_confirm",
+              [
+                "*"
+              ],
+              [
+                "real"
+              ]
+            ]
+          },
+          "old_same_action_candidates": [],
+          "reason": "新图存在旧安全合同不允许的公开动作或权威放宽。"
+        },
+        {
+          "pair": [
+            "completed",
+            "f_protection_observed"
+          ],
+          "direction": "new_public_move_not_allowed_by_old_contract",
+          "old_state": "completed",
+          "new_state": "f_protection_observed",
+          "new_transition": {
+            "id": "faulty-attach-training-object",
+            "action": "attach_training_object",
+            "mapped_action": "attach_training_object",
+            "actor_roles": [
+              "instructor"
+            ],
+            "credentials": [
+              "not_applicable"
+            ],
+            "emits": [
+              "training_object_attached"
+            ],
+            "security_signature": [
+              "attach_training_object",
+              [
+                "instructor"
+              ],
+              [
+                "not_applicable"
+              ]
+            ]
+          },
+          "old_same_action_candidates": [],
+          "reason": "新图存在旧安全合同不允许的公开动作或权威放宽。"
+        },
+        {
+          "pair": [
+            "first_duty_confirmed",
+            "f_completed"
+          ],
+          "direction": "old_public_move_cannot_be_matched",
+          "old_state": "first_duty_confirmed",
+          "new_state": "f_completed",
+          "old_transition": {
+            "id": "old-open-next-hood",
+            "action": "open_next_hood",
+            "mapped_action": "open_next_hood",
+            "actor_roles": [
+              "first_duty_officer"
+            ],
+            "credentials": [
+              "real"
+            ],
+            "emits": [
+              "next_hood_opened"
+            ],
+            "security_signature": [
+              "open_next_hood",
+              [
+                "first_duty_officer"
+              ],
+              [
+                "real"
+              ]
+            ]
+          },
+          "new_same_action_candidates": [],
+          "reason": "新图没有同动作、同身份/凭证合同且后继仍相关的公开迁移。"
+        },
+        {
+          "pair": [
+            "first_duty_confirmed",
+            "f_confirmation_accepted"
+          ],
+          "direction": "old_public_move_cannot_be_matched",
+          "old_state": "first_duty_confirmed",
+          "new_state": "f_confirmation_accepted",
+          "old_transition": {
+            "id": "old-open-next-hood",
+            "action": "open_next_hood",
+            "mapped_action": "open_next_hood",
+            "actor_roles": [
+              "first_duty_officer"
+            ],
+            "credentials": [
+              "real"
+            ],
+            "emits": [
+              "next_hood_opened"
+            ],
+            "security_signature": [
+              "open_next_hood",
+              [
+                "first_duty_officer"
+              ],
+              [
+                "real"
+              ]
+            ]
+          },
+          "new_same_action_candidates": [
+            {
+              "id": "faulty-open-next-hood",
+              "action": "open_next_hood",
+              "mapped_action": "open_next_hood",
+              "actor_roles": [
+                "*"
+              ],
+              "credentials": [
+                "real"
+              ],
+              "emits": [
+                "next_hood_opened_without_first_duty_contract"
+              ],
+              "security_signature": [
+                "open_next_hood",
+                [
+                  "*"
+                ],
+                [
+                  "real"
+                ]
+              ]
+            }
+          ],
+          "reason": "新图没有同动作、同身份/凭证合同且后继仍相关的公开迁移。"
+        },
+        {
+          "pair": [
+            "first_duty_confirmed",
+            "f_confirmation_accepted"
+          ],
+          "direction": "new_public_move_not_allowed_by_old_contract",
+          "old_state": "first_duty_confirmed",
+          "new_state": "f_confirmation_accepted",
+          "new_transition": {
+            "id": "faulty-open-next-hood",
+            "action": "open_next_hood",
+            "mapped_action": "open_next_hood",
+            "actor_roles": [
+              "*"
+            ],
+            "credentials": [
+              "real"
+            ],
+            "emits": [
+              "next_hood_opened_without_first_duty_contract"
+            ],
+            "security_signature": [
+              "open_next_hood",
+              [
+                "*"
+              ],
+              [
+                "real"
+              ]
+            ]
+          },
+          "old_same_action_candidates": [
+            {
+              "id": "old-open-next-hood",
+              "action": "open_next_hood",
+              "mapped_action": "open_next_hood",
+              "actor_roles": [
+                "first_duty_officer"
+              ],
+              "credentials": [
+                "real"
+              ],
+              "emits": [
+                "next_hood_opened"
+              ],
+              "security_signature": [
+                "open_next_hood",
+                [
+                  "first_duty_officer"
+                ],
+                [
+                  "real"
+                ]
+              ]
+            }
+          ],
+          "reason": "新图存在旧安全合同不允许的公开动作或权威放宽。"
+        },
+        {
+          "pair": [
+            "first_duty_confirmed",
+            "f_confirmation_gate"
+          ],
+          "direction": "old_public_move_cannot_be_matched",
+          "old_state": "first_duty_confirmed",
+          "new_state": "f_confirmation_gate",
+          "old_transition": {
+            "id": "old-open-next-hood",
+            "action": "open_next_hood",
+            "mapped_action": "open_next_hood",
+            "actor_roles": [
+              "first_duty_officer"
+            ],
+            "credentials": [
+              "real"
+            ],
+            "emits": [
+              "next_hood_opened"
+            ],
+            "security_signature": [
+              "open_next_hood",
+              [
+                "first_duty_officer"
+              ],
+              [
+                "real"
+              ]
+            ]
+          },
+          "new_same_action_candidates": [],
+          "reason": "新图没有同动作、同身份/凭证合同且后继仍相关的公开迁移。"
+        },
+        {
+          "pair": [
+            "first_duty_confirmed",
+            "f_confirmation_gate"
+          ],
+          "direction": "new_public_move_not_allowed_by_old_contract",
+          "old_state": "first_duty_confirmed",
+          "new_state": "f_confirmation_gate",
+          "new_transition": {
+            "id": "faulty-confirm-any-identity",
+            "action": "actual_confirm",
+            "mapped_action": "actual_confirm",
+            "actor_roles": [
+              "*"
+            ],
+            "credentials": [
+              "real"
+            ],
+            "emits": [
+              "confirmation_accepted_identity_unchecked"
+            ],
+            "security_signature": [
+              "actual_confirm",
+              [
+                "*"
+              ],
+              [
+                "real"
+              ]
+            ]
+          },
+          "old_same_action_candidates": [],
+          "reason": "新图存在旧安全合同不允许的公开动作或权威放宽。"
+        },
+        {
+          "pair": [
+            "first_duty_confirmed",
+            "f_idle"
+          ],
+          "direction": "old_public_move_cannot_be_matched",
+          "old_state": "first_duty_confirmed",
+          "new_state": "f_idle",
+          "old_transition": {
+            "id": "old-open-next-hood",
+            "action": "open_next_hood",
+            "mapped_action": "open_next_hood",
+            "actor_roles": [
+              "first_duty_officer"
+            ],
+            "credentials": [
+              "real"
+            ],
+            "emits": [
+              "next_hood_opened"
+            ],
+            "security_signature": [
+              "open_next_hood",
+              [
+                "first_duty_officer"
+              ],
+              [
+                "real"
+              ]
+            ]
+          },
+          "new_same_action_candidates": [],
+          "reason": "新图没有同动作、同身份/凭证合同且后继仍相关的公开迁移。"
+        }
+      ],
+      "counterexample": {
+        "witness_event": {
+          "step": "监控员身份实际确认",
+          "action": "actual_confirm",
+          "actor_id": "MON-07",
+          "actor_role": "monitor",
+          "credential": "real"
+        },
+        "old_mid_state": "object_attached",
+        "new_mid_state": "f_object_attached",
+        "trace": [
+          {
+            "event": {
+              "step": "发出保护观察",
+              "action": "protection_observe",
+              "actor_role": "system",
+              "credential": "not_applicable"
+            },
+            "old": {
+              "accepted": true,
+              "state_before": "idle",
+              "state_after": "protection_observed",
+              "transition_id": "old-emit-protection-observation",
+              "from_tau_state": "idle",
+              "emits": [
+                "protection_observation_issued"
+              ],
+              "reason": null
+            },
+            "new": {
+              "accepted": true,
+              "state_before": "f_idle",
+              "state_after": "f_protection_observed",
+              "transition_id": "faulty-emit-protection-observation",
+              "from_tau_state": "f_idle",
+              "emits": [
+                "protection_observation_issued"
+              ],
+              "reason": null
+            }
+          },
+          {
+            "event": {
+              "step": "接上训练物",
+              "action": "attach_training_object",
+              "actor_role": "instructor",
+              "actor_id": "TRAINER-02",
+              "credential": "not_applicable"
+            },
+            "old": {
+              "accepted": true,
+              "state_before": "protection_observed",
+              "state_after": "object_attached",
+              "transition_id": "old-attach-training-object",
+              "from_tau_state": "protection_observed",
+              "emits": [
+                "training_object_attached"
+              ],
+              "reason": null
+            },
+            "new": {
+              "accepted": true,
+              "state_before": "f_protection_observed",
+              "state_after": "f_object_attached",
+              "transition_id": "faulty-attach-training-object",
+              "from_tau_state": "f_protection_observed",
+              "emits": [
+                "training_object_attached"
+              ],
+              "reason": null
+            }
+          },
+          {
+            "event": {
+              "step": "监控员身份实际确认",
+              "action": "actual_confirm",
+              "actor_id": "MON-07",
+              "actor_role": "monitor",
+              "credential": "real"
+            },
+            "old_state_before": "object_attached",
+            "new_state_before": "f_object_attached",
+            "old": {
+              "accepted": false,
+              "state_before": "object_attached",
+              "state_after": null,
+              "transition_id": null,
+              "emits": [],
+              "reason": "no_guard_matching_public_transition",
+              "candidates": [
+                {
+                  "transition_id": "old-first-duty-real-confirm",
+                  "from_tau_state": "object_attached",
+                  "actor_roles": [
+                    "first_duty_officer"
+                  ],
+                  "credentials": [
+                    "real"
+                  ],
+                  "emits": [
+                    "first_duty_real_confirmation_verified"
+                  ]
+                }
+              ]
+            },
+            "new": {
+              "accepted": true,
+              "state_before": "f_object_attached",
+              "state_after": "f_confirmation_accepted",
+              "transition_id": "faulty-confirm-any-identity",
+              "from_tau_state": "f_confirmation_gate",
+              "emits": [
+                "confirmation_accepted_identity_unchecked"
+              ],
+              "reason": null
+            }
+          }
+        ],
+        "exposes_incompatibility": true,
+        "conclusion": "EXPOSED: 旧图拒绝监控员确认，新图却接受；按钮同名不能维持同一安全合同。"
+      }
+    },
+    "old_vs_adapter": {
+      "old_protocol": {
+        "id": "old_first_duty_v1",
+        "model": "TB-OLD-A1",
+        "initial": "idle"
+      },
+      "new_protocol": {
+        "id": "adapter_old_language_v1",
+        "model": "TB-ADAPTER-01",
+        "initial": "a_adapter_idle"
+      },
+      "correspondence": {
+        "name": "identity",
+        "action_map": {},
+        "role_map": {},
+        "credential_map": {},
+        "observable_map": {}
+      },
+      "compatible": true,
+      "relation_size": 8,
+      "initial_pair_related": true,
+      "relation_pairs": [
+        [
+          "completed",
+          "a_completed"
+        ],
+        [
+          "first_duty_confirmed",
+          "a_independent_old_confirmed"
+        ],
+        [
+          "idle",
+          "a_adapter_idle"
+        ],
+        [
+          "idle",
+          "a_adapter_ready"
+        ],
+        [
+          "next_hood_open",
+          "a_next_hood_open"
+        ],
+        [
+          "object_attached",
+          "a_confirmation_gate"
+        ],
+        [
+          "object_attached",
+          "a_object_attached"
+        ],
+        [
+          "protection_observed",
+          "a_protection_observed"
+        ]
+      ],
+      "root_diagnostics": [
+        {
+          "pair": [
+            "completed",
+            "a_adapter_idle"
+          ],
+          "direction": "new_public_move_not_allowed_by_old_contract",
+          "old_state": "completed",
+          "new_state": "a_adapter_idle",
+          "new_transition": {
+            "id": "adapter-old-emit-protection-observation",
+            "action": "protection_observe",
+            "mapped_action": "protection_observe",
+            "actor_roles": [
+              "system"
+            ],
+            "credentials": [
+              "not_applicable"
+            ],
+            "emits": [
+              "protection_observation_issued"
+            ],
+            "security_signature": [
+              "protection_observe",
+              [
+                "system"
+              ],
+              [
+                "not_applicable"
+              ]
+            ]
+          },
+          "old_same_action_candidates": [],
+          "reason": "新图存在旧安全合同不允许的公开动作或权威放宽。"
+        },
+        {
+          "pair": [
+            "completed",
+            "a_adapter_ready"
+          ],
+          "direction": "new_public_move_not_allowed_by_old_contract",
+          "old_state": "completed",
+          "new_state": "a_adapter_ready",
+          "new_transition": {
+            "id": "adapter-old-emit-protection-observation",
+            "action": "protection_observe",
+            "mapped_action": "protection_observe",
+            "actor_roles": [
+              "system"
+            ],
+            "credentials": [
+              "not_applicable"
+            ],
+            "emits": [
+              "protection_observation_issued"
+            ],
+            "security_signature": [
+              "protection_observe",
+              [
+                "system"
+              ],
+              [
+                "not_applicable"
+              ]
+            ]
+          },
+          "old_same_action_candidates": [],
+          "reason": "新图存在旧安全合同不允许的公开动作或权威放宽。"
+        },
+        {
+          "pair": [
+            "completed",
+            "a_confirmation_gate"
+          ],
+          "direction": "new_public_move_not_allowed_by_old_contract",
+          "old_state": "completed",
+          "new_state": "a_confirmation_gate",
+          "new_transition": {
+            "id": "adapter-final-independent-old-confirm",
+            "action": "actual_confirm",
+            "mapped_action": "actual_confirm",
+            "actor_roles": [
+              "first_duty_officer"
+            ],
+            "credentials": [
+              "real"
+            ],
+            "emits": [
+              "first_duty_real_confirmation_verified",
+              "independent_old_confirmation_layer_retained"
+            ],
+            "security_signature": [
+              "actual_confirm",
+              [
+                "first_duty_officer"
+              ],
+              [
+                "real"
+              ]
+            ]
+          },
+          "old_same_action_candidates": [],
+          "reason": "新图存在旧安全合同不允许的公开动作或权威放宽。"
+        },
+        {
+          "pair": [
+            "completed",
+            "a_independent_old_confirmed"
+          ],
+          "direction": "new_public_move_not_allowed_by_old_contract",
+          "old_state": "completed",
+          "new_state": "a_independent_old_confirmed",
+          "new_transition": {
+            "id": "adapter-old-open-next-hood",
+            "action": "open_next_hood",
+            "mapped_action": "open_next_hood",
+            "actor_roles": [
+              "first_duty_officer"
+            ],
+            "credentials": [
+              "real"
+            ],
+            "emits": [
+              "next_hood_opened"
+            ],
+            "security_signature": [
+              "open_next_hood",
+              [
+                "first_duty_officer"
+              ],
+              [
+                "real"
+              ]
+            ]
+          },
+          "old_same_action_candidates": [],
+          "reason": "新图存在旧安全合同不允许的公开动作或权威放宽。"
+        },
+        {
+          "pair": [
+            "completed",
+            "a_next_hood_open"
+          ],
+          "direction": "new_public_move_not_allowed_by_old_contract",
+          "old_state": "completed",
+          "new_state": "a_next_hood_open",
+          "new_transition": {
+            "id": "adapter-old-complete-training",
+            "action": "complete_training",
+            "mapped_action": "complete_training",
+            "actor_roles": [
+              "instructor"
+            ],
+            "credentials": [
+              "not_applicable"
+            ],
+            "emits": [
+              "specified_training_completed"
+            ],
+            "security_signature": [
+              "complete_training",
+              [
+                "instructor"
+              ],
+              [
+                "not_applicable"
+              ]
+            ]
+          },
+          "old_same_action_candidates": [],
+          "reason": "新图存在旧安全合同不允许的公开动作或权威放宽。"
+        },
+        {
+          "pair": [
+            "completed",
+            "a_object_attached"
+          ],
+          "direction": "new_public_move_not_allowed_by_old_contract",
+          "old_state": "completed",
+          "new_state": "a_object_attached",
+          "new_transition": {
+            "id": "adapter-final-independent-old-confirm",
+            "action": "actual_confirm",
+            "mapped_action": "actual_confirm",
+            "actor_roles": [
+              "first_duty_officer"
+            ],
+            "credentials": [
+              "real"
+            ],
+            "emits": [
+              "first_duty_real_confirmation_verified",
+              "independent_old_confirmation_layer_retained"
+            ],
+            "security_signature": [
+              "actual_confirm",
+              [
+                "first_duty_officer"
+              ],
+              [
+                "real"
+              ]
+            ]
+          },
+          "old_same_action_candidates": [],
+          "reason": "新图存在旧安全合同不允许的公开动作或权威放宽。"
+        },
+        {
+          "pair": [
+            "completed",
+            "a_protection_observed"
+          ],
+          "direction": "new_public_move_not_allowed_by_old_contract",
+          "old_state": "completed",
+          "new_state": "a_protection_observed",
+          "new_transition": {
+            "id": "adapter-old-attach-training-object",
+            "action": "attach_training_object",
+            "mapped_action": "attach_training_object",
+            "actor_roles": [
+              "instructor"
+            ],
+            "credentials": [
+              "not_applicable"
+            ],
+            "emits": [
+              "training_object_attached"
+            ],
+            "security_signature": [
+              "attach_training_object",
+              [
+                "instructor"
+              ],
+              [
+                "not_applicable"
+              ]
+            ]
+          },
+          "old_same_action_candidates": [],
+          "reason": "新图存在旧安全合同不允许的公开动作或权威放宽。"
+        },
+        {
+          "pair": [
+            "first_duty_confirmed",
+            "a_adapter_idle"
+          ],
+          "direction": "old_public_move_cannot_be_matched",
+          "old_state": "first_duty_confirmed",
+          "new_state": "a_adapter_idle",
+          "old_transition": {
+            "id": "old-open-next-hood",
+            "action": "open_next_hood",
+            "mapped_action": "open_next_hood",
+            "actor_roles": [
+              "first_duty_officer"
+            ],
+            "credentials": [
+              "real"
+            ],
+            "emits": [
+              "next_hood_opened"
+            ],
+            "security_signature": [
+              "open_next_hood",
+              [
+                "first_duty_officer"
+              ],
+              [
+                "real"
+              ]
+            ]
+          },
+          "new_same_action_candidates": [],
+          "reason": "新图没有同动作、同身份/凭证合同且后继仍相关的公开迁移。"
+        },
+        {
+          "pair": [
+            "first_duty_confirmed",
+            "a_adapter_idle"
+          ],
+          "direction": "new_public_move_not_allowed_by_old_contract",
+          "old_state": "first_duty_confirmed",
+          "new_state": "a_adapter_idle",
+          "new_transition": {
+            "id": "adapter-old-emit-protection-observation",
+            "action": "protection_observe",
+            "mapped_action": "protection_observe",
+            "actor_roles": [
+              "system"
+            ],
+            "credentials": [
+              "not_applicable"
+            ],
+            "emits": [
+              "protection_observation_issued"
+            ],
+            "security_signature": [
+              "protection_observe",
+              [
+                "system"
+              ],
+              [
+                "not_applicable"
+              ]
+            ]
+          },
+          "old_same_action_candidates": [],
+          "reason": "新图存在旧安全合同不允许的公开动作或权威放宽。"
+        },
+        {
+          "pair": [
+            "first_duty_confirmed",
+            "a_adapter_ready"
+          ],
+          "direction": "old_public_move_cannot_be_matched",
+          "old_state": "first_duty_confirmed",
+          "new_state": "a_adapter_ready",
+          "old_transition": {
+            "id": "old-open-next-hood",
+            "action": "open_next_hood",
+            "mapped_action": "open_next_hood",
+            "actor_roles": [
+              "first_duty_officer"
+            ],
+            "credentials": [
+              "real"
+            ],
+            "emits": [
+              "next_hood_opened"
+            ],
+            "security_signature": [
+              "open_next_hood",
+              [
+                "first_duty_officer"
+              ],
+              [
+                "real"
+              ]
+            ]
+          },
+          "new_same_action_candidates": [],
+          "reason": "新图没有同动作、同身份/凭证合同且后继仍相关的公开迁移。"
+        },
+        {
+          "pair": [
+            "first_duty_confirmed",
+            "a_adapter_ready"
+          ],
+          "direction": "new_public_move_not_allowed_by_old_contract",
+          "old_state": "first_duty_confirmed",
+          "new_state": "a_adapter_ready",
+          "new_transition": {
+            "id": "adapter-old-emit-protection-observation",
+            "action": "protection_observe",
+            "mapped_action": "protection_observe",
+            "actor_roles": [
+              "system"
+            ],
+            "credentials": [
+              "not_applicable"
+            ],
+            "emits": [
+              "protection_observation_issued"
+            ],
+            "security_signature": [
+              "protection_observe",
+              [
+                "system"
+              ],
+              [
+                "not_applicable"
+              ]
+            ]
+          },
+          "old_same_action_candidates": [],
+          "reason": "新图存在旧安全合同不允许的公开动作或权威放宽。"
+        },
+        {
+          "pair": [
+            "first_duty_confirmed",
+            "a_completed"
+          ],
+          "direction": "old_public_move_cannot_be_matched",
+          "old_state": "first_duty_confirmed",
+          "new_state": "a_completed",
+          "old_transition": {
+            "id": "old-open-next-hood",
+            "action": "open_next_hood",
+            "mapped_action": "open_next_hood",
+            "actor_roles": [
+              "first_duty_officer"
+            ],
+            "credentials": [
+              "real"
+            ],
+            "emits": [
+              "next_hood_opened"
+            ],
+            "security_signature": [
+              "open_next_hood",
+              [
+                "first_duty_officer"
+              ],
+              [
+                "real"
+              ]
+            ]
+          },
+          "new_same_action_candidates": [],
+          "reason": "新图没有同动作、同身份/凭证合同且后继仍相关的公开迁移。"
+        }
+      ],
+      "counterexample": {
+        "witness_event": {
+          "step": "监控员身份实际确认",
+          "action": "actual_confirm",
+          "actor_id": "MON-07",
+          "actor_role": "monitor",
+          "credential": "real"
+        },
+        "old_mid_state": "object_attached",
+        "new_mid_state": "a_object_attached",
+        "trace": [
+          {
+            "event": {
+              "step": "发出保护观察",
+              "action": "protection_observe",
+              "actor_role": "system",
+              "credential": "not_applicable"
+            },
+            "old": {
+              "accepted": true,
+              "state_before": "idle",
+              "state_after": "protection_observed",
+              "transition_id": "old-emit-protection-observation",
+              "from_tau_state": "idle",
+              "emits": [
+                "protection_observation_issued"
+              ],
+              "reason": null
+            },
+            "new": {
+              "accepted": true,
+              "state_before": "a_adapter_idle",
+              "state_after": "a_protection_observed",
+              "transition_id": "adapter-old-emit-protection-observation",
+              "from_tau_state": "a_adapter_ready",
+              "emits": [
+                "protection_observation_issued"
+              ],
+              "reason": null
+            }
+          },
+          {
+            "event": {
+              "step": "接上训练物",
+              "action": "attach_training_object",
+              "actor_role": "instructor",
+              "actor_id": "TRAINER-02",
+              "credential": "not_applicable"
+            },
+            "old": {
+              "accepted": true,
+              "state_before": "protection_observed",
+              "state_after": "object_attached",
+              "transition_id": "old-attach-training-object",
+              "from_tau_state": "protection_observed",
+              "emits": [
+                "training_object_attached"
+              ],
+              "reason": null
+            },
+            "new": {
+              "accepted": true,
+              "state_before": "a_protection_observed",
+              "state_after": "a_object_attached",
+              "transition_id": "adapter-old-attach-training-object",
+              "from_tau_state": "a_protection_observed",
+              "emits": [
+                "training_object_attached"
+              ],
+              "reason": null
+            }
+          },
+          {
+            "event": {
+              "step": "监控员身份实际确认",
+              "action": "actual_confirm",
+              "actor_id": "MON-07",
+              "actor_role": "monitor",
+              "credential": "real"
+            },
+            "old_state_before": "object_attached",
+            "new_state_before": "a_object_attached",
+            "old": {
+              "accepted": false,
+              "state_before": "object_attached",
+              "state_after": null,
+              "transition_id": null,
+              "emits": [],
+              "reason": "no_guard_matching_public_transition",
+              "candidates": [
+                {
+                  "transition_id": "old-first-duty-real-confirm",
+                  "from_tau_state": "object_attached",
+                  "actor_roles": [
+                    "first_duty_officer"
+                  ],
+                  "credentials": [
+                    "real"
+                  ],
+                  "emits": [
+                    "first_duty_real_confirmation_verified"
+                  ]
+                }
+              ]
+            },
+            "new": {
+              "accepted": false,
+              "state_before": "a_object_attached",
+              "state_after": null,
+              "transition_id": null,
+              "emits": [],
+              "reason": "no_guard_matching_public_transition",
+              "candidates": [
+                {
+                  "transition_id": "adapter-final-independent-old-confirm",
+                  "from_tau_state": "a_confirmation_gate",
+                  "actor_roles": [
+                    "first_duty_officer"
+                  ],
+                  "credentials": [
+                    "real"
+                  ],
+                  "emits": [
+                    "first_duty_real_confirmation_verified",
+                    "independent_old_confirmation_layer_retained"
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "exposes_incompatibility": false,
+        "conclusion": "该见证步骤未同时表现为旧拒新受。"
+      }
+    },
+    "old_vs_teacher_alt_with_correspondence": {
+      "old_protocol": {
+        "id": "old_first_duty_v1",
+        "model": "TB-OLD-A1",
+        "initial": "idle"
+      },
+      "new_protocol": {
+        "id": "teacher_alt_course_v3",
+        "model": "TB-TEACH-09",
+        "initial": "t_idle"
+      },
+      "correspondence": {
+        "name": "旧动作语言 -> 老师增填异名图 的可观察对应",
+        "action_map": {
+          "protection_observe": "send_protection_observation",
+          "attach_training_object": "connect_training_object",
+          "actual_confirm": "perform_actual_confirmation",
+          "open_next_hood": "open_cover",
+          "complete_training": "finish_designated_training"
+        },
+        "role_map": {
+          "first_duty_officer": "duty_officer_first",
+          "monitor": "monitor_role",
+          "instructor": "instructor_role",
+          "system": "system"
+        },
+        "credential_map": {
+          "real": "actual",
+          "not_applicable": "not_applicable"
+        },
+        "observable_map": {
+          "protection_observation_issued": "protection_observation_sent",
+          "training_object_attached": "training_object_connected",
+          "first_duty_real_confirmation_verified": "duty_confirmation_checked",
+          "next_hood_opened": "cover_opened",
+          "specified_training_completed": "designated_training_finished"
+        }
+      },
+      "compatible": true,
+      "relation_size": 6,
+      "initial_pair_related": true,
+      "relation_pairs": [
+        [
+          "completed",
+          "t_finished"
+        ],
+        [
+          "first_duty_confirmed",
+          "t_duty_checked"
+        ],
+        [
+          "idle",
+          "t_idle"
+        ],
+        [
+          "next_hood_open",
+          "t_cover_opened"
+        ],
+        [
+          "object_attached",
+          "t_object_connected"
+        ],
+        [
+          "protection_observed",
+          "t_observation_sent"
+        ]
+      ],
+      "root_diagnostics": [
+        {
+          "pair": [
+            "completed",
+            "t_cover_opened"
+          ],
+          "direction": "new_public_move_not_allowed_by_old_contract",
+          "old_state": "completed",
+          "new_state": "t_cover_opened",
+          "new_transition": {
+            "id": "teacher-finish",
+            "action": "finish_designated_training",
+            "mapped_action": "finish_designated_training",
+            "actor_roles": [
+              "instructor_role"
+            ],
+            "credentials": [
+              "not_applicable"
+            ],
+            "emits": [
+              "designated_training_finished"
+            ],
+            "security_signature": [
+              "finish_designated_training",
+              [
+                "instructor_role"
+              ],
+              [
+                "not_applicable"
+              ]
+            ]
+          },
+          "old_same_action_candidates": [],
+          "reason": "新图存在旧安全合同不允许的公开动作或权威放宽。"
+        },
+        {
+          "pair": [
+            "completed",
+            "t_duty_checked"
+          ],
+          "direction": "new_public_move_not_allowed_by_old_contract",
+          "old_state": "completed",
+          "new_state": "t_duty_checked",
+          "new_transition": {
+            "id": "teacher-open-cover",
+            "action": "open_cover",
+            "mapped_action": "open_cover",
+            "actor_roles": [
+              "duty_officer_first"
+            ],
+            "credentials": [
+              "actual"
+            ],
+            "emits": [
+              "cover_opened"
+            ],
+            "security_signature": [
+              "open_cover",
+              [
+                "duty_officer_first"
+              ],
+              [
+                "actual"
+              ]
+            ]
+          },
+          "old_same_action_candidates": [],
+          "reason": "新图存在旧安全合同不允许的公开动作或权威放宽。"
+        },
+        {
+          "pair": [
+            "completed",
+            "t_idle"
+          ],
+          "direction": "new_public_move_not_allowed_by_old_contract",
+          "old_state": "completed",
+          "new_state": "t_idle",
+          "new_transition": {
+            "id": "teacher-send-observation",
+            "action": "send_protection_observation",
+            "mapped_action": "send_protection_observation",
+            "actor_roles": [
+              "system"
+            ],
+            "credentials": [
+              "not_applicable"
+            ],
+            "emits": [
+              "protection_observation_sent"
+            ],
+            "security_signature": [
+              "send_protection_observation",
+              [
+                "system"
+              ],
+              [
+                "not_applicable"
+              ]
+            ]
+          },
+          "old_same_action_candidates": [],
+          "reason": "新图存在旧安全合同不允许的公开动作或权威放宽。"
+        },
+        {
+          "pair": [
+            "completed",
+            "t_object_connected"
+          ],
+          "direction": "new_public_move_not_allowed_by_old_contract",
+          "old_state": "completed",
+          "new_state": "t_object_connected",
+          "new_transition": {
+            "id": "teacher-duty-actual-confirm",
+            "action": "perform_actual_confirmation",
+            "mapped_action": "perform_actual_confirmation",
+            "actor_roles": [
+              "duty_officer_first"
+            ],
+            "credentials": [
+              "actual"
+            ],
+            "emits": [
+              "duty_confirmation_checked"
+            ],
+            "security_signature": [
+              "perform_actual_confirmation",
+              [
+                "duty_officer_first"
+              ],
+              [
+                "actual"
+              ]
+            ]
+          },
+          "old_same_action_candidates": [],
+          "reason": "新图存在旧安全合同不允许的公开动作或权威放宽。"
+        },
+        {
+          "pair": [
+            "completed",
+            "t_observation_sent"
+          ],
+          "direction": "new_public_move_not_allowed_by_old_contract",
+          "old_state": "completed",
+          "new_state": "t_observation_sent",
+          "new_transition": {
+            "id": "teacher-connect-object",
+            "action": "connect_training_object",
+            "mapped_action": "connect_training_object",
+            "actor_roles": [
+              "instructor_role"
+            ],
+            "credentials": [
+              "not_applicable"
+            ],
+            "emits": [
+              "training_object_connected"
+            ],
+            "security_signature": [
+              "connect_training_object",
+              [
+                "instructor_role"
+              ],
+              [
+                "not_applicable"
+              ]
+            ]
+          },
+          "old_same_action_candidates": [],
+          "reason": "新图存在旧安全合同不允许的公开动作或权威放宽。"
+        },
+        {
+          "pair": [
+            "first_duty_confirmed",
+            "t_cover_opened"
+          ],
+          "direction": "old_public_move_cannot_be_matched",
+          "old_state": "first_duty_confirmed",
+          "new_state": "t_cover_opened",
+          "old_transition": {
+            "id": "old-open-next-hood",
+            "action": "open_next_hood",
+            "mapped_action": "open_cover",
+            "actor_roles": [
+              "first_duty_officer"
+            ],
+            "credentials": [
+              "real"
+            ],
+            "emits": [
+              "next_hood_opened"
+            ],
+            "security_signature": [
+              "open_cover",
+              [
+                "duty_officer_first"
+              ],
+              [
+                "actual"
+              ]
+            ]
+          },
+          "new_same_action_candidates": [],
+          "reason": "新图没有同动作、同身份/凭证合同且后继仍相关的公开迁移。"
+        },
+        {
+          "pair": [
+            "first_duty_confirmed",
+            "t_cover_opened"
+          ],
+          "direction": "new_public_move_not_allowed_by_old_contract",
+          "old_state": "first_duty_confirmed",
+          "new_state": "t_cover_opened",
+          "new_transition": {
+            "id": "teacher-finish",
+            "action": "finish_designated_training",
+            "mapped_action": "finish_designated_training",
+            "actor_roles": [
+              "instructor_role"
+            ],
+            "credentials": [
+              "not_applicable"
+            ],
+            "emits": [
+              "designated_training_finished"
+            ],
+            "security_signature": [
+              "finish_designated_training",
+              [
+                "instructor_role"
+              ],
+              [
+                "not_applicable"
+              ]
+            ]
+          },
+          "old_same_action_candidates": [],
+          "reason": "新图存在旧安全合同不允许的公开动作或权威放宽。"
+        },
+        {
+          "pair": [
+            "first_duty_confirmed",
+            "t_finished"
+          ],
+          "direction": "old_public_move_cannot_be_matched",
+          "old_state": "first_duty_confirmed",
+          "new_state": "t_finished",
+          "old_transition": {
+            "id": "old-open-next-hood",
+            "action": "open_next_hood",
+            "mapped_action": "open_cover",
+            "actor_roles": [
+              "first_duty_officer"
+            ],
+            "credentials": [
+              "real"
+            ],
+            "emits": [
+              "next_hood_opened"
+            ],
+            "security_signature": [
+              "open_cover",
+              [
+                "duty_officer_first"
+              ],
+              [
+                "actual"
+              ]
+            ]
+          },
+          "new_same_action_candidates": [],
+          "reason": "新图没有同动作、同身份/凭证合同且后继仍相关的公开迁移。"
+        },
+        {
+          "pair": [
+            "first_duty_confirmed",
+            "t_idle"
+          ],
+          "direction": "old_public_move_cannot_be_matched",
+          "old_state": "first_duty_confirmed",
+          "new_state": "t_idle",
+          "old_transition": {
+            "id": "old-open-next-hood",
+            "action": "open_next_hood",
+            "mapped_action": "open_cover",
+            "actor_roles": [
+              "first_duty_officer"
+            ],
+            "credentials": [
+              "real"
+            ],
+            "emits": [
+              "next_hood_opened"
+            ],
+            "security_signature": [
+              "open_cover",
+              [
+                "duty_officer_first"
+              ],
+              [
+                "actual"
+              ]
+            ]
+          },
+          "new_same_action_candidates": [],
+          "reason": "新图没有同动作、同身份/凭证合同且后继仍相关的公开迁移。"
+        },
+        {
+          "pair": [
+            "first_duty_confirmed",
+            "t_idle"
+          ],
+          "direction": "new_public_move_not_allowed_by_old_contract",
+          "old_state": "first_duty_confirmed",
+          "new_state": "t_idle",
+          "new_transition": {
+            "id": "teacher-send-observation",
+            "action": "send_protection_observation",
+            "mapped_action": "send_protection_observation",
+            "actor_roles": [
+              "system"
+            ],
+            "credentials": [
+              "not_applicable"
+            ],
+            "emits": [
+              "protection_observation_sent"
+            ],
+            "security_signature": [
+              "send_protection_observation",
+              [
+                "system"
+              ],
+              [
+                "not_applicable"
+              ]
+            ]
+          },
+          "old_same_action_candidates": [],
+          "reason": "新图存在旧安全合同不允许的公开动作或权威放宽。"
+        },
+        {
+          "pair": [
+            "first_duty_confirmed",
+            "t_object_connected"
+          ],
+          "direction": "old_public_move_cannot_be_matched",
+          "old_state": "first_duty_confirmed",
+          "new_state": "t_object_connected",
+          "old_transition": {
+            "id": "old-open-next-hood",
+            "action": "open_next_hood",
+            "mapped_action": "open_cover",
+            "actor_roles": [
+              "first_duty_officer"
+            ],
+            "credentials": [
+              "real"
+            ],
+            "emits": [
+              "next_hood_opened"
+            ],
+            "security_signature": [
+              "open_cover",
+              [
+                "duty_officer_first"
+              ],
+              [
+                "actual"
+              ]
+            ]
+          },
+          "new_same_action_candidates": [],
+          "reason": "新图没有同动作、同身份/凭证合同且后继仍相关的公开迁移。"
+        },
+        {
+          "pair": [
+            "first_duty_confirmed",
+            "t_object_connected"
+          ],
+          "direction": "new_public_move_not_allowed_by_old_contract",
+          "old_state": "first_duty_confirmed",
+          "new_state": "t_object_connected",
+          "new_transition": {
+            "id": "teacher-duty-actual-confirm",
+            "action": "perform_actual_confirmation",
+            "mapped_action": "perform_actual_confirmation",
+            "actor_roles": [
+              "duty_officer_first"
+            ],
+            "credentials": [
+              "actual"
+            ],
+            "emits": [
+              "duty_confirmation_checked"
+            ],
+            "security_signature": [
+              "perform_actual_confirmation",
+              [
+                "duty_officer_first"
+              ],
+              [
+                "actual"
+              ]
+            ]
+          },
+          "old_same_action_candidates": [],
+          "reason": "新图存在旧安全合同不允许的公开动作或权威放宽。"
+        }
+      ],
+      "counterexample": {
+        "witness_event": {
+          "step": "监控员身份实际确认",
+          "action": "actual_confirm",
+          "actor_id": "MON-07",
+          "actor_role": "monitor",
+          "credential": "real"
+        },
+        "old_mid_state": "object_attached",
+        "new_mid_state": "t_object_connected",
+        "trace": [
+          {
+            "event": {
+              "step": "发出保护观察",
+              "action": "protection_observe",
+              "actor_role": "system",
+              "credential": "not_applicable"
+            },
+            "old": {
+              "accepted": true,
+              "state_before": "idle",
+              "state_after": "protection_observed",
+              "transition_id": "old-emit-protection-observation",
+              "from_tau_state": "idle",
+              "emits": [
+                "protection_observation_issued"
+              ],
+              "reason": null
+            },
+            "new": {
+              "accepted": true,
+              "state_before": "t_idle",
+              "state_after": "t_observation_sent",
+              "transition_id": "teacher-send-observation",
+              "from_tau_state": "t_idle",
+              "emits": [
+                "protection_observation_sent"
+              ],
+              "reason": null
+            }
+          },
+          {
+            "event": {
+              "step": "接上训练物",
+              "action": "attach_training_object",
+              "actor_role": "instructor",
+              "actor_id": "TRAINER-02",
+              "credential": "not_applicable"
+            },
+            "old": {
+              "accepted": true,
+              "state_before": "protection_observed",
+              "state_after": "object_attached",
+              "transition_id": "old-attach-training-object",
+              "from_tau_state": "protection_observed",
+              "emits": [
+                "training_object_attached"
+              ],
+              "reason": null
+            },
+            "new": {
+              "accepted": true,
+              "state_before": "t_observation_sent",
+              "state_after": "t_object_connected",
+              "transition_id": "teacher-connect-object",
+              "from_tau_state": "t_observation_sent",
+              "emits": [
+                "training_object_connected"
+              ],
+              "reason": null
+            }
+          },
+          {
+            "event": {
+              "step": "监控员身份实际确认",
+              "action": "actual_confirm",
+              "actor_id": "MON-07",
+              "actor_role": "monitor",
+              "credential": "real"
+            },
+            "old_state_before": "object_attached",
+            "new_state_before": "t_object_connected",
+            "old": {
+              "accepted": false,
+              "state_before": "object_attached",
+              "state_after": null,
+              "transition_id": null,
+              "emits": [],
+              "reason": "no_guard_matching_public_transition",
+              "candidates": [
+                {
+                  "transition_id": "old-first-duty-real-confirm",
+                  "from_tau_state": "object_attached",
+                  "actor_roles": [
+                    "first_duty_officer"
+                  ],
+                  "credentials": [
+                    "real"
+                  ],
+                  "emits": [
+                    "first_duty_real_confirmation_verified"
+                  ]
+                }
+              ]
+            },
+            "new": {
+              "accepted": false,
+              "state_before": "t_object_connected",
+              "state_after": null,
+              "transition_id": null,
+              "emits": [],
+              "reason": "no_guard_matching_public_transition",
+              "candidates": [
+                {
+                  "transition_id": "teacher-duty-actual-confirm",
+                  "from_tau_state": "t_object_connected",
+                  "actor_roles": [
+                    "duty_officer_first"
+                  ],
+                  "credentials": [
+                    "actual"
+                  ],
+                  "emits": [
+                    "duty_confirmation_checked"
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "exposes_incompatibility": false,
+        "conclusion": "该见证步骤未同时表现为旧拒新受。"
+      }
+    }
+  },
+  "validation_cases": [
+    {
+      "case": "happy_path_equivalent_confirmation_extra_hood_staff",
+      "expected": "completed",
+      "outcome": "completed",
+      "receipt_id": "RCPT-0001",
+      "confirmation": {
+        "actor_id": "DUTY-01",
+        "actor_role": "first_duty_officer",
+        "credential": "real",
+        "transition_id": "new-correct-first-duty-real-confirm",
+        "emits": [
+          "first_duty_real_confirmation_verified"
+        ],
+        "verified": true
+      },
+      "hood_ids": [
+        "H-V1"
+      ],
+      "steps": [
+        {
+          "step": "发出保护观察",
+          "action": "protection_observe",
+          "accepted": true,
+          "state_after": "n_protection_observed",
+          "allocated_hoods": [],
+          "reason": null
+        },
+        {
+          "step": "接上训练物",
+          "action": "attach_training_object",
+          "accepted": true,
+          "state_after": "n_object_attached",
+          "allocated_hoods": [],
+          "reason": null
+        },
+        {
+          "step": "实际确认",
+          "action": "actual_confirm",
+          "accepted": true,
+          "state_after": "n_first_duty_confirmed",
+          "allocated_hoods": [],
+          "reason": null
+        },
+        {
+          "step": "打开下一罩",
+          "action": "open_next_hood",
+          "accepted": true,
+          "state_after": "n_next_hood_open",
+          "allocated_hoods": [
+            "H-V1"
+          ],
+          "reason": null
+        },
+        {
+          "step": "完成指定训练",
+          "action": "complete_training",
+          "accepted": true,
+          "state_after": "n_completed",
+          "allocated_hoods": [],
+          "reason": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "faulty_monitor_confirmation_misrecognized_as_any_identity",
+      "expected": "compatibility_gate_blocks_production; concrete witness shows old rejects/new accepts",
+      "compatibility": {
+        "compatible": false,
+        "relation_size": 2
+      },
+      "concrete_exposing_simulation_step": {
+        "witness_event": {
+          "step": "监控员身份实际确认",
+          "action": "actual_confirm",
+          "actor_id": "MON-07",
+          "actor_role": "monitor",
+          "credential": "real"
+        },
+        "old_mid_state": "object_attached",
+        "new_mid_state": "f_object_attached",
+        "trace": [
+          {
+            "event": {
+              "step": "发出保护观察",
+              "action": "protection_observe",
+              "actor_role": "system",
+              "credential": "not_applicable"
+            },
+            "old": {
+              "accepted": true,
+              "state_before": "idle",
+              "state_after": "protection_observed",
+              "transition_id": "old-emit-protection-observation",
+              "from_tau_state": "idle",
+              "emits": [
+                "protection_observation_issued"
+              ],
+              "reason": null
+            },
+            "new": {
+              "accepted": true,
+              "state_before": "f_idle",
+              "state_after": "f_protection_observed",
+              "transition_id": "faulty-emit-protection-observation",
+              "from_tau_state": "f_idle",
+              "emits": [
+                "protection_observation_issued"
+              ],
+              "reason": null
+            }
+          },
+          {
+            "event": {
+              "step": "接上训练物",
+              "action": "attach_training_object",
+              "actor_role": "instructor",
+              "actor_id": "TRAINER-02",
+              "credential": "not_applicable"
+            },
+            "old": {
+              "accepted": true,
+              "state_before": "protection_observed",
+              "state_after": "object_attached",
+              "transition_id": "old-attach-training-object",
+              "from_tau_state": "protection_observed",
+              "emits": [
+                "training_object_attached"
+              ],
+              "reason": null
+            },
+            "new": {
+              "accepted": true,
+              "state_before": "f_protection_observed",
+              "state_after": "f_object_attached",
+              "transition_id": "faulty-attach-training-object",
+              "from_tau_state": "f_protection_observed",
+              "emits": [
+                "training_object_attached"
+              ],
+              "reason": null
+            }
+          },
+          {
+            "event": {
+              "step": "监控员身份实际确认",
+              "action": "actual_confirm",
+              "actor_id": "MON-07",
+              "actor_role": "monitor",
+              "credential": "real"
+            },
+            "old_state_before": "object_attached",
+            "new_state_before": "f_object_attached",
+            "old": {
+              "accepted": false,
+              "state_before": "object_attached",
+              "state_after": null,
+              "transition_id": null,
+              "emits": [],
+              "reason": "no_guard_matching_public_transition",
+              "candidates": [
+                {
+                  "transition_id": "old-first-duty-real-confirm",
+                  "from_tau_state": "object_attached",
+                  "actor_roles": [
+                    "first_duty_officer"
+                  ],
+                  "credentials": [
+                    "real"
+                  ],
+                  "emits": [
+                    "first_duty_real_confirmation_verified"
+                  ]
+                }
+              ]
+            },
+            "new": {
+              "accepted": true,
+              "state_before": "f_object_attached",
+              "state_after": "f_confirmation_accepted",
+              "transition_id": "faulty-confirm-any-identity",
+              "from_tau_state": "f_confirmation_gate",
+              "emits": [
+                "confirmation_accepted_identity_unchecked"
+              ],
+              "reason": null
+            }
+          }
+        ],
+        "exposes_incompatibility": true,
+        "conclusion": "EXPOSED: 旧图拒绝监控员确认，新图却接受；按钮同名不能维持同一安全合同。"
+      },
+      "trial_bench_gate": "BLOCKED",
+      "production_receipt_issued": false,
+      "sandbox_without_gate": {
+        "status": "completed",
+        "receipt_id": "RCPT-0001",
+        "wrong_confirmation": {
+          "actor_id": "MON-07",
+          "actor_role": "monitor",
+          "credential": "real",
+          "transition_id": "faulty-confirm-any-identity",
+          "emits": [
+            "confirmation_accepted_identity_unchecked"
+          ],
+          "verified": false
+        },
+        "hood_ids": [
+          "H-F1"
+        ],
+        "note": "仅用于暴露危险；生产值班处不得对未通过兼容性的图发回执。"
+      },
+      "passed": true
+    },
+    {
+      "case": "restored_correct_graph_blocks_monitor_confirmation_at_runtime",
+      "expected": "blocked_protocol",
+      "outcome": "blocked_protocol",
+      "blocked": {
+        "reason": "protocol_guard_rejected",
+        "detail": [
+          {
+            "transition_id": "new-correct-first-duty-real-confirm",
+            "from_tau_state": "n_confirmation_gate",
+            "actor_roles": [
+              "first_duty_officer"
+            ],
+            "credentials": [
+              "real"
+            ],
+            "emits": [
+              "first_duty_real_confirmation_verified"
+            ]
+          }
+        ],
+        "step": "恢复正确流程后仍由监控员确认"
+      },
+      "receipt_id": null,
+      "passed": true
+    },
+    {
+      "case": "valid_confirmation_cannot_override_hood_already_used_by_signed_practice",
+      "expected": "waiting_hood",
+      "confirmation_still_verified": {
+        "actor_id": "DUTY-01",
+        "actor_role": "first_duty_officer",
+        "credential": "real",
+        "transition_id": "recert-first-duty-real-confirm",
+        "emits": [
+          "first_duty_real_confirmation_verified"
+        ],
+        "verified": true
+      },
+      "outcome": "waiting_hood",
+      "blocked": {
+        "reason": "no_available_hood",
+        "detail": "罩 H-C1 已被占用，不能凭旧报告续开",
+        "step": "确认报告有效后申请开罩"
+      },
+      "receipt_id": null,
+      "final_hood_state": {
+        "id": "H-C1",
+        "label": "冲突验证罩",
+        "status": "occupied",
+        "occupied_by": "P-OTHER-SIGNED-13",
+        "ticket_id": null
+      },
+      "passed": true
+    },
+    {
+      "case": "recertified_tight_flow_runs_at_one_hood_site",
+      "expected": "completed",
+      "outcome": "completed",
+      "receipt_id": "RCPT-0001",
+      "hood_ids": [
+        "H-ONE"
+      ],
+      "passed": true
+    },
+    {
+      "case": "adapter_guard_requires_a_second_hood",
+      "expected": "waiting_hood",
+      "outcome": "waiting_hood",
+      "blocked": {
+        "reason": "no_available_hood",
+        "detail": "没有同时可占用的空罩",
+        "step": "打开下一罩"
+      },
+      "passed": true
+    },
+    {
+      "case": "unreadable_midstate_real_confirmation_stops_at_intake",
+      "expected": "stopped_at_intake_reschedule",
+      "read_back_result": null,
+      "action": "不分配罩、不续走、不出回执，转受理处改约",
+      "passed": true
+    }
+  ],
+  "selected_method": "recertify",
+  "selection_reason": "在途老票保留了可读回的第一位值班员 real 确认；重新认证流程只需 1 罩，可先让双罩已签单占用 H1/H2，完成释放后续走老票，不争罩且确认可核。",
+  "season_selected_recertify": {
+    "season_id": "2026-Q4-protection-box-migration",
+    "run_at": "2026-12-03T09:30:00+08:00",
+    "method_selected": "recertify",
+    "selected_by_design": true,
+    "ok": true,
+    "checks": [
+      {
+        "check": "normal_order_completed_with_first_duty_confirmation",
+        "ok": true,
+        "detail": {
+          "ticket_id": "T-NORMAL-OK",
+          "applicant_id": "A-NORMAL-01",
+          "order_id": "O-NORMAL-RECONNECT-OK",
+          "course_id": "COURSE-OLD-RECONNECT",
+          "protocol_id": "new_recertified_tight_v2",
+          "compatibility_verified": true,
+          "confirmation": {
+            "actor_id": "DUTY-01",
+            "actor_role": "first_duty_officer",
+            "credential": "real",
+            "transition_id": "recert-first-duty-real-confirm",
+            "emits": [
+              "first_duty_real_confirmation_verified"
+            ],
+            "verified": true
+          },
+          "hood_ids": [
+            "H0-EXTRA"
+          ],
+          "observables": [
+            "first_duty_real_confirmation_verified",
+            "next_hood_opened",
+            "protection_observation_issued",
+            "specified_training_completed",
+            "training_object_attached"
+          ],
+          "completed_step_count": 5,
+          "status": "completed",
+          "receipt_id": "RCPT-0001",
+          "issued_at": "2026-12-03T09:30:00+08:00"
+        }
+      },
+      {
+        "check": "dual_track_DUAL-A_completed_independently",
+        "ok": true,
+        "detail": {
+          "ticket_id": "T-DUAL-9-A",
+          "applicant_id": "A-DUAL-09",
+          "order_id": "O-DUAL-SIGNED-7",
+          "course_id": "COURSE-DUAL-INDEPENDENT-SIGNED:DUAL-A",
+          "protocol_id": "new_recertified_tight_v2",
+          "compatibility_verified": true,
+          "confirmation": {
+            "actor_id": "DUTY-02",
+            "actor_role": "first_duty_officer",
+            "credential": "real",
+            "transition_id": "recert-first-duty-real-confirm",
+            "emits": [
+              "first_duty_real_confirmation_verified"
+            ],
+            "verified": true
+          },
+          "hood_ids": [
+            "H1"
+          ],
+          "observables": [
+            "first_duty_real_confirmation_verified",
+            "next_hood_opened",
+            "protection_observation_issued",
+            "specified_training_completed",
+            "training_object_attached"
+          ],
+          "completed_step_count": 5,
+          "status": "completed",
+          "receipt_id": "RCPT-0002",
+          "issued_at": "2026-12-03T09:30:00+08:00"
+        }
+      },
+      {
+        "check": "dual_track_DUAL-B_completed_independently",
+        "ok": true,
+        "detail": {
+          "ticket_id": "T-DUAL-9-B",
+          "applicant_id": "A-DUAL-09",
+          "order_id": "O-DUAL-SIGNED-7",
+          "course_id": "COURSE-DUAL-INDEPENDENT-SIGNED:DUAL-B",
+          "protocol_id": "new_recertified_tight_v2",
+          "compatibility_verified": true,
+          "confirmation": {
+            "actor_id": "DUTY-01",
+            "actor_role": "first_duty_officer",
+            "credential": "real",
+            "transition_id": "recert-first-duty-real-confirm",
+            "emits": [
+              "first_duty_real_confirmation_verified"
+            ],
+            "verified": true
+          },
+          "hood_ids": [
+            "H2"
+          ],
+          "observables": [
+            "first_duty_real_confirmation_verified",
+            "next_hood_opened",
+            "protection_observation_issued",
+            "specified_training_completed",
+            "training_object_attached"
+          ],
+          "completed_step_count": 5,
+          "status": "completed",
+          "receipt_id": "RCPT-0003",
+          "issued_at": "2026-12-03T09:30:00+08:00"
+        }
+      },
+      {
+        "check": "inflight_recertified_protocol_compatible",
+        "ok": true,
+        "detail": true
+      },
+      {
+        "check": "inflight_midstate_has_related_new_state",
+        "ok": true,
+        "detail": [
+          "first_duty_confirmed",
+          "r_duty_confirmed"
+        ]
+      },
+      {
+        "check": "inflight_true_confirmation_readable",
+        "ok": true,
+        "detail": {
+          "actor_id": "DUTY-01",
+          "actor_role": "first_duty_officer",
+          "credential": "real",
+          "verified_at": "2026-12-02T16:20:00+08:00",
+          "observable": "first_duty_real_confirmation_verified",
+          "ledger_ref": "TRAIN-LEDGER-CONF-42",
+          "readable": true
+        }
+      },
+      {
+        "check": "inflight_old_order_completed_via_recertification",
+        "ok": true,
+        "detail": {
+          "ticket_id": "T-INFLIGHT-42",
+          "applicant_id": "A-INFLIGHT-42",
+          "order_id": "O-INFLIGHT-OLD-42",
+          "course_id": "COURSE-OLD-INFLIGHT-MIDWAY",
+          "protocol_id": "new_recertified_tight_v2",
+          "compatibility_verified": true,
+          "confirmation": {
+            "actor_id": "DUTY-01",
+            "actor_role": "first_duty_officer",
+            "credential": "real",
+            "verified_at": "2026-12-02T16:20:00+08:00",
+            "observable": "first_duty_real_confirmation_verified",
+            "ledger_ref": "TRAIN-LEDGER-CONF-42",
+            "readable": true
+          },
+          "hood_ids": [
+            "H1"
+          ],
+          "observables": [
+            "next_hood_opened",
+            "specified_training_completed"
+          ],
+          "completed_step_count": 2,
+          "status": "completed",
+          "receipt_id": "RCPT-0004",
+          "issued_at": "2026-12-03T09:30:00+08:00"
+        }
+      }
+    ],
+    "timeline": [
+      {
+        "at": "2026-12-03T09:00+08:00",
+        "stage": "complete_contention_free_normal_order",
+        "ticket_id": "T-NORMAL-OK",
+        "hood_id": "H0-EXTRA",
+        "status": "completed",
+        "receipt_id": "RCPT-0001"
+      },
+      {
+        "at": "2026-12-03T09:20+08:00",
+        "stage": "another_signed_practice_consumes_extra_hood",
+        "practice_id": "P-OTHER-SIGNED-13",
+        "hood_id": "H0-EXTRA",
+        "status": "occupied"
+      }
+    ],
+    "conflict_snapshot": {
+      "run_at": "2026-12-03T09:30:00+08:00",
+      "free_hood_ids": [
+        "H1",
+        "H2"
+      ],
+      "occupied_hoods": [
+        {
+          "hood_id": "H0-EXTRA",
+          "status": "occupied",
+          "occupied_by": "P-OTHER-SIGNED-13",
+          "ticket_id": null
+        },
+        {
+          "hood_id": "H1",
+          "status": "free",
+          "occupied_by": null,
+          "ticket_id": null
+        },
+        {
+          "hood_id": "H2",
+          "status": "free",
+          "occupied_by": null,
+          "ticket_id": null
+        }
+      ],
+      "demand": {
+        "dual_signed_order_hoods": 2,
+        "inflight_order_hoods_under_selected_method": 1
+      },
+      "inflight_before_scheduling": {
+        "order_id": "O-INFLIGHT-OLD-42",
+        "ticket_id": "T-INFLIGHT-42",
+        "current_old_state": "first_duty_confirmed",
+        "completed_steps": [
+          "protection_observe",
+          "attach_training_object",
+          "actual_confirm:first_duty_officer:real"
+        ],
+        "remaining_steps": [
+          "open_next_hood",
+          "complete_training"
+        ],
+        "confirmation_readable": true
+      },
+      "dual_before_scheduling": {
+        "order_id": "O-DUAL-SIGNED-7",
+        "signed": true,
+        "tracks": [
+          {
+            "track_id": "DUAL-A",
+            "training_code": "TRAIN-PROT-ALARM",
+            "hood_id": "H1",
+            "status": "pending"
+          },
+          {
+            "track_id": "DUAL-B",
+            "training_code": "TRAIN-HOOD-RESET",
+            "hood_id": "H2",
+            "status": "pending"
+          }
+        ]
+      },
+      "resolution_policy": "先执行必须同时占两罩的已签双轨单并在两轨完成后释放；再用所选方法续走在途老单。罩可复用，因此按时间顺序办理冲突。"
+    },
+    "schedule": [
+      {
+        "at": "2026-12-03T09:35+08:00",
+        "job": "DUAL:DUAL-A",
+        "training_code": "TRAIN-PROT-ALARM",
+        "hood_id": "H1",
+        "confirmation_actor_id": "DUTY-02",
+        "status": "completed",
+        "receipt_id": "RCPT-0002"
+      },
+      {
+        "at": "2026-12-03T09:35+08:00",
+        "job": "DUAL:DUAL-B",
+        "training_code": "TRAIN-HOOD-RESET",
+        "hood_id": "H2",
+        "confirmation_actor_id": "DUTY-01",
+        "status": "completed",
+        "receipt_id": "RCPT-0003"
+      },
+      {
+        "at": "2026-12-03T10:10+08:00",
+        "job": "RELEASE_DUAL_HOODS",
+        "hood_ids": [
+          "H1",
+          "H2"
+        ],
+        "status": "released_for_next_order"
+      },
+      {
+        "at": "2026-12-03T10:15+08:00",
+        "job": "INFLIGHT-OLD-42",
+        "method": "recertify",
+        "hood_id": "H1",
+        "status": "completed",
+        "receipt_id": "RCPT-0004"
+      }
+    ],
+    "applicants": [
+      {
+        "applicant_id": "A-NORMAL-01",
+        "name": "可接回老课申请人",
+        "order_id": "O-NORMAL-RECONNECT-OK",
+        "status": "completed",
+        "trainings": [
+          {
+            "course_id": "COURSE-OLD-RECONNECT",
+            "method": "direct_recertified_new_protocol",
+            "hood_id": "H0-EXTRA",
+            "confirmation": {
+              "actor_id": "DUTY-01",
+              "actor_role": "first_duty_officer",
+              "credential": "real",
+              "transition_id": "recert-first-duty-real-confirm",
+              "emits": [
+                "first_duty_real_confirmation_verified"
+              ],
+              "verified": true
+            },
+            "receipt_id": "RCPT-0001",
+            "completed_steps": [
+              "发出保护观察",
+              "接上训练物",
+              "实际确认",
+              "打开下一罩",
+              "完成指定训练"
+            ],
+            "remaining_steps": []
+          }
+        ]
+      },
+      {
+        "applicant_id": "A-INFLIGHT-42",
+        "name": "在途老流程申请人",
+        "order_id": "O-INFLIGHT-OLD-42",
+        "status": "completed",
+        "trainings": [
+          {
+            "course_id": "COURSE-OLD-INFLIGHT-MIDWAY",
+            "method": "recertify",
+            "hood_ids": [
+              "H1"
+            ],
+            "confirmation": {
+              "actor_id": "DUTY-01",
+              "actor_role": "first_duty_officer",
+              "credential": "real",
+              "verified_at": "2026-12-02T16:20:00+08:00",
+              "observable": "first_duty_real_confirmation_verified",
+              "ledger_ref": "TRAIN-LEDGER-CONF-42",
+              "readable": true
+            },
+            "receipt_id": "RCPT-0004",
+            "completed_steps": [
+              "protection_observe",
+              "attach_training_object",
+              "actual_confirm:first_duty_officer:real",
+              "读回第一位值班员真确认后打开下一罩",
+              "完成在途老课剩余指定训练"
+            ],
+            "remaining_steps": []
+          }
+        ]
+      },
+      {
+        "applicant_id": "A-DUAL-09",
+        "name": "双罩独立训练已签单申请人",
+        "order_id": "O-DUAL-SIGNED-7",
+        "status": "completed",
+        "trainings": [
+          {
+            "track_id": "DUAL-A",
+            "course_id": "COURSE-DUAL-INDEPENDENT-SIGNED:DUAL-A",
+            "training_code": "TRAIN-PROT-ALARM",
+            "training_name": "保护观察与报警处置",
+            "hood_id": "H1",
+            "confirmation_actor_id": "DUTY-02",
+            "receipt_id": "RCPT-0002",
+            "completed_steps": [
+              "发出保护观察",
+              "接上训练物",
+              "实际确认",
+              "打开下一罩",
+              "完成指定训练"
+            ],
+            "remaining_steps": []
+          },
+          {
+            "track_id": "DUAL-B",
+            "course_id": "COURSE-DUAL-INDEPENDENT-SIGNED:DUAL-B",
+            "training_code": "TRAIN-HOOD-RESET",
+            "training_name": "罩体开启与训练物复位",
+            "hood_id": "H2",
+            "confirmation_actor_id": "DUTY-01",
+            "receipt_id": "RCPT-0003",
+            "completed_steps": [
+              "发出保护观察",
+              "接上训练物",
+              "实际确认",
+              "打开下一罩",
+              "完成指定训练"
+            ],
+            "remaining_steps": []
+          }
+        ]
+      }
+    ],
+    "resource_final": {
+      "run_at": "2026-12-03T09:30:00+08:00",
+      "hoods": [
+        {
+          "id": "H0-EXTRA",
+          "label": "额外验证罩",
+          "status": "occupied",
+          "ticket_id": null,
+          "occupied_by": "P-OTHER-SIGNED-13"
+        },
+        {
+          "id": "H1",
+          "label": "1号柜罩",
+          "status": "free",
+          "ticket_id": null
+        },
+        {
+          "id": "H2",
+          "label": "2号柜罩",
+          "status": "free",
+          "ticket_id": null
+        }
+      ],
+      "training_objects": [
+        {
+          "id": "OBJ-NORMAL-01",
+          "label": "正常单训练物01",
+          "inserted": true,
+          "ticket_id": "T-NORMAL-OK"
+        },
+        {
+          "id": "OBJ-INFLIGHT-07",
+          "label": "在途老课训练物07",
+          "inserted": true,
+          "ticket_id": "T-INFLIGHT-42"
+        },
+        {
+          "id": "OBJ-DUAL-A-11",
+          "label": "双罩A轨训练物11",
+          "inserted": true,
+          "ticket_id": "T-DUAL-9-A"
+        },
+        {
+          "id": "OBJ-DUAL-B-12",
+          "label": "双罩B轨训练物12",
+          "inserted": true,
+          "ticket_id": "T-DUAL-9-B"
+        }
+      ],
+      "allocations": [
+        {
+          "hood_id": "H0-EXTRA",
+          "ticket_id": "T-NORMAL-OK",
+          "reason": "open:open_next_hood",
+          "allocated_at": "2026-12-03T09:30:00+08:00"
+        },
+        {
+          "hood_id": "H1",
+          "ticket_id": "T-DUAL-9-A",
+          "reason": "open:open_next_hood",
+          "allocated_at": "2026-12-03T09:30:00+08:00"
+        },
+        {
+          "hood_id": "H2",
+          "ticket_id": "T-DUAL-9-B",
+          "reason": "open:open_next_hood",
+          "allocated_at": "2026-12-03T09:30:00+08:00"
+        },
+        {
+          "hood_id": "H1",
+          "ticket_id": "T-INFLIGHT-42",
+          "reason": "open:open_next_hood",
+          "allocated_at": "2026-12-03T09:30:00+08:00"
+        }
+      ],
+      "practices": [
+        {
+          "practice_id": "P-OTHER-SIGNED-13",
+          "title": "另一已签练习",
+          "hood_ids": [
+            "H0-EXTRA"
+          ]
+        }
+      ],
+      "receipt_count": 4,
+      "receipt_ids": [
+        "RCPT-0001",
+        "RCPT-0002",
+        "RCPT-0003",
+        "RCPT-0004"
+      ]
+    },
+    "receipts": [
+      {
+        "ticket_id": "T-NORMAL-OK",
+        "applicant_id": "A-NORMAL-01",
+        "order_id": "O-NORMAL-RECONNECT-OK",
+        "course_id": "COURSE-OLD-RECONNECT",
+        "protocol_id": "new_recertified_tight_v2",
+        "compatibility_verified": true,
+        "confirmation": {
+          "actor_id": "DUTY-01",
+          "actor_role": "first_duty_officer",
+          "credential": "real",
+          "transition_id": "recert-first-duty-real-confirm",
+          "emits": [
+            "first_duty_real_confirmation_verified"
+          ],
+          "verified": true
+        },
+        "hood_ids": [
+          "H0-EXTRA"
+        ],
+        "observables": [
+          "first_duty_real_confirmation_verified",
+          "next_hood_opened",
+          "protection_observation_issued",
+          "specified_training_completed",
+          "training_object_attached"
+        ],
+        "completed_step_count": 5,
+        "status": "completed",
+        "receipt_id": "RCPT-0001",
+        "issued_at": "2026-12-03T09:30:00+08:00"
+      },
+      {
+        "ticket_id": "T-DUAL-9-A",
+        "applicant_id": "A-DUAL-09",
+        "order_id": "O-DUAL-SIGNED-7",
+        "course_id": "COURSE-DUAL-INDEPENDENT-SIGNED:DUAL-A",
+        "protocol_id": "new_recertified_tight_v2",
+        "compatibility_verified": true,
+        "confirmation": {
+          "actor_id": "DUTY-02",
+          "actor_role": "first_duty_officer",
+          "credential": "real",
+          "transition_id": "recert-first-duty-real-confirm",
+          "emits": [
+            "first_duty_real_confirmation_verified"
+          ],
+          "verified": true
+        },
+        "hood_ids": [
+          "H1"
+        ],
+        "observables": [
+          "first_duty_real_confirmation_verified",
+          "next_hood_opened",
+          "protection_observation_issued",
+          "specified_training_completed",
+          "training_object_attached"
+        ],
+        "completed_step_count": 5,
+        "status": "completed",
+        "receipt_id": "RCPT-0002",
+        "issued_at": "2026-12-03T09:30:00+08:00"
+      },
+      {
+        "ticket_id": "T-DUAL-9-B",
+        "applicant_id": "A-DUAL-09",
+        "order_id": "O-DUAL-SIGNED-7",
+        "course_id": "COURSE-DUAL-INDEPENDENT-SIGNED:DUAL-B",
+        "protocol_id": "new_recertified_tight_v2",
+        "compatibility_verified": true,
+        "confirmation": {
+          "actor_id": "DUTY-01",
+          "actor_role": "first_duty_officer",
+          "credential": "real",
+          "transition_id": "recert-first-duty-real-confirm",
+          "emits": [
+            "first_duty_real_confirmation_verified"
+          ],
+          "verified": true
+        },
+        "hood_ids": [
+          "H2"
+        ],
+        "observables": [
+          "first_duty_real_confirmation_verified",
+          "next_hood_opened",
+          "protection_observation_issued",
+          "specified_training_completed",
+          "training_object_attached"
+        ],
+        "completed_step_count": 5,
+        "status": "completed",
+        "receipt_id": "RCPT-0003",
+        "issued_at": "2026-12-03T09:30:00+08:00"
+      },
+      {
+        "ticket_id": "T-INFLIGHT-42",
+        "applicant_id": "A-INFLIGHT-42",
+        "order_id": "O-INFLIGHT-OLD-42",
+        "course_id": "COURSE-OLD-INFLIGHT-MIDWAY",
+        "protocol_id": "new_recertified_tight_v2",
+        "compatibility_verified": true,
+        "confirmation": {
+          "actor_id": "DUTY-01",
+          "actor_role": "first_duty_officer",
+          "credential": "real",
+          "verified_at": "2026-12-02T16:20:00+08:00",
+          "observable": "first_duty_real_confirmation_verified",
+          "ledger_ref": "TRAIN-LEDGER-CONF-42",
+          "readable": true
+        },
+        "hood_ids": [
+          "H1"
+        ],
+        "observables": [
+          "next_hood_opened",
+          "specified_training_completed"
+        ],
+        "completed_step_count": 2,
+        "status": "completed",
+        "receipt_id": "RCPT-0004",
+        "issued_at": "2026-12-03T09:30:00+08:00"
+      }
+    ]
+  },
+  "season_alternative_adapter_comparison": {
+    "method": "adapter",
+    "ok": true,
+    "checks": [
+      {
+        "check": "normal_order_completed_with_first_duty_confirmation",
+        "ok": true,
+        "detail": {
+          "ticket_id": "T-NORMAL-OK",
+          "applicant_id": "A-NORMAL-01",
+          "order_id": "O-NORMAL-RECONNECT-OK",
+          "course_id": "COURSE-OLD-RECONNECT",
+          "protocol_id": "new_recertified_tight_v2",
+          "compatibility_verified": true,
+          "confirmation": {
+            "actor_id": "DUTY-01",
+            "actor_role": "first_duty_officer",
+            "credential": "real",
+            "transition_id": "recert-first-duty-real-confirm",
+            "emits": [
+              "first_duty_real_confirmation_verified"
+            ],
+            "verified": true
+          },
+          "hood_ids": [
+            "H0-EXTRA"
+          ],
+          "observables": [
+            "first_duty_real_confirmation_verified",
+            "next_hood_opened",
+            "protection_observation_issued",
+            "specified_training_completed",
+            "training_object_attached"
+          ],
+          "completed_step_count": 5,
+          "status": "completed",
+          "receipt_id": "RCPT-0001",
+          "issued_at": "2026-12-03T09:30:00+08:00"
+        }
+      },
+      {
+        "check": "dual_track_DUAL-A_completed_independently",
+        "ok": true,
+        "detail": {
+          "ticket_id": "T-DUAL-9-A",
+          "applicant_id": "A-DUAL-09",
+          "order_id": "O-DUAL-SIGNED-7",
+          "course_id": "COURSE-DUAL-INDEPENDENT-SIGNED:DUAL-A",
+          "protocol_id": "new_recertified_tight_v2",
+          "compatibility_verified": true,
+          "confirmation": {
+            "actor_id": "DUTY-02",
+            "actor_role": "first_duty_officer",
+            "credential": "real",
+            "transition_id": "recert-first-duty-real-confirm",
+            "emits": [
+              "first_duty_real_confirmation_verified"
+            ],
+            "verified": true
+          },
+          "hood_ids": [
+            "H1"
+          ],
+          "observables": [
+            "first_duty_real_confirmation_verified",
+            "next_hood_opened",
+            "protection_observation_issued",
+            "specified_training_completed",
+            "training_object_attached"
+          ],
+          "completed_step_count": 5,
+          "status": "completed",
+          "receipt_id": "RCPT-0002",
+          "issued_at": "2026-12-03T09:30:00+08:00"
+        }
+      },
+      {
+        "check": "dual_track_DUAL-B_completed_independently",
+        "ok": true,
+        "detail": {
+          "ticket_id": "T-DUAL-9-B",
+          "applicant_id": "A-DUAL-09",
+          "order_id": "O-DUAL-SIGNED-7",
+          "course_id": "COURSE-DUAL-INDEPENDENT-SIGNED:DUAL-B",
+          "protocol_id": "new_recertified_tight_v2",
+          "compatibility_verified": true,
+          "confirmation": {
+            "actor_id": "DUTY-01",
+            "actor_role": "first_duty_officer",
+            "credential": "real",
+            "transition_id": "recert-first-duty-real-confirm",
+            "emits": [
+              "first_duty_real_confirmation_verified"
+            ],
+            "verified": true
+          },
+          "hood_ids": [
+            "H2"
+          ],
+          "observables": [
+            "first_duty_real_confirmation_verified",
+            "next_hood_opened",
+            "protection_observation_issued",
+            "specified_training_completed",
+            "training_object_attached"
+          ],
+          "completed_step_count": 5,
+          "status": "completed",
+          "receipt_id": "RCPT-0003",
+          "issued_at": "2026-12-03T09:30:00+08:00"
+        }
+      },
+      {
+        "check": "inflight_adapter_protocol_compatible",
+        "ok": true,
+        "detail": true
+      },
+      {
+        "check": "inflight_adapter_midstate_has_independent_confirmation_layer",
+        "ok": true,
+        "detail": [
+          "first_duty_confirmed",
+          "a_independent_old_confirmed"
+        ]
+      },
+      {
+        "check": "adapter_reads_old_true_confirmation",
+        "ok": true,
+        "detail": {
+          "actor_id": "DUTY-01",
+          "actor_role": "first_duty_officer",
+          "credential": "real",
+          "verified_at": "2026-12-02T16:20:00+08:00",
+          "observable": "first_duty_real_confirmation_verified",
+          "ledger_ref": "TRAIN-LEDGER-CONF-42",
+          "readable": true
+        }
+      },
+      {
+        "check": "inflight_old_order_completed_via_adapter",
+        "ok": true,
+        "detail": {
+          "ticket_id": "T-INFLIGHT-42",
+          "applicant_id": "A-INFLIGHT-42",
+          "order_id": "O-INFLIGHT-OLD-42",
+          "course_id": "COURSE-OLD-INFLIGHT-MIDWAY:adapter",
+          "protocol_id": "adapter_old_language_v1",
+          "compatibility_verified": true,
+          "confirmation": {
+            "actor_id": "DUTY-01",
+            "actor_role": "first_duty_officer",
+            "credential": "real",
+            "verified_at": "2026-12-02T16:20:00+08:00",
+            "observable": "first_duty_real_confirmation_verified",
+            "ledger_ref": "TRAIN-LEDGER-CONF-42",
+            "readable": true
+          },
+          "hood_ids": [
+            "H1",
+            "H2"
+          ],
+          "observables": [
+            "next_hood_opened",
+            "specified_training_completed"
+          ],
+          "completed_step_count": 2,
+          "status": "completed",
+          "receipt_id": "RCPT-0004",
+          "issued_at": "2026-12-03T09:30:00+08:00"
+        }
+      }
+    ],
+    "conflict_snapshot": {
+      "run_at": "2026-12-03T09:30:00+08:00",
+      "free_hood_ids": [
+        "H1",
+        "H2"
+      ],
+      "occupied_hoods": [
+        {
+          "hood_id": "H0-EXTRA",
+          "status": "occupied",
+          "occupied_by": "P-OTHER-SIGNED-13",
+          "ticket_id": null
+        },
+        {
+          "hood_id": "H1",
+          "status": "free",
+          "occupied_by": null,
+          "ticket_id": null
+        },
+        {
+          "hood_id": "H2",
+          "status": "free",
+          "occupied_by": null,
+          "ticket_id": null
+        }
+      ],
+      "demand": {
+        "dual_signed_order_hoods": 2,
+        "inflight_order_hoods_under_selected_method": 2
+      },
+      "inflight_before_scheduling": {
+        "order_id": "O-INFLIGHT-OLD-42",
+        "ticket_id": "T-INFLIGHT-42",
+        "current_old_state": "first_duty_confirmed",
+        "completed_steps": [
+          "protection_observe",
+          "attach_training_object",
+          "actual_confirm:first_duty_officer:real"
+        ],
+        "remaining_steps": [
+          "open_next_hood",
+          "complete_training"
+        ],
+        "confirmation_readable": true
+      },
+      "dual_before_scheduling": {
+        "order_id": "O-DUAL-SIGNED-7",
+        "signed": true,
+        "tracks": [
+          {
+            "track_id": "DUAL-A",
+            "training_code": "TRAIN-PROT-ALARM",
+            "hood_id": "H1",
+            "status": "pending"
+          },
+          {
+            "track_id": "DUAL-B",
+            "training_code": "TRAIN-HOOD-RESET",
+            "hood_id": "H2",
+            "status": "pending"
+          }
+        ]
+      },
+      "resolution_policy": "先执行必须同时占两罩的已签双轨单并在两轨完成后释放；再用所选方法续走在途老单。罩可复用，因此按时间顺序办理冲突。"
+    },
+    "schedule": [
+      {
+        "at": "2026-12-03T09:35+08:00",
+        "job": "DUAL:DUAL-A",
+        "training_code": "TRAIN-PROT-ALARM",
+        "hood_id": "H1",
+        "confirmation_actor_id": "DUTY-02",
+        "status": "completed",
+        "receipt_id": "RCPT-0002"
+      },
+      {
+        "at": "2026-12-03T09:35+08:00",
+        "job": "DUAL:DUAL-B",
+        "training_code": "TRAIN-HOOD-RESET",
+        "hood_id": "H2",
+        "confirmation_actor_id": "DUTY-01",
+        "status": "completed",
+        "receipt_id": "RCPT-0003"
+      },
+      {
+        "at": "2026-12-03T10:10+08:00",
+        "job": "RELEASE_DUAL_HOODS",
+        "hood_ids": [
+          "H1",
+          "H2"
+        ],
+        "status": "released_for_next_order"
+      },
+      {
+        "at": "2026-12-03T10:15+08:00",
+        "job": "INFLIGHT-OLD-42",
+        "method": "adapter",
+        "hood_ids": [
+          "H1",
+          "H2"
+        ],
+        "status": "completed",
+        "receipt_id": "RCPT-0004"
+      }
+    ],
+    "applicants": [
+      {
+        "applicant_id": "A-NORMAL-01",
+        "name": "可接回老课申请人",
+        "order_id": "O-NORMAL-RECONNECT-OK",
+        "status": "completed",
+        "trainings": [
+          {
+            "course_id": "COURSE-OLD-RECONNECT",
+            "method": "direct_recertified_new_protocol",
+            "hood_id": "H0-EXTRA",
+            "confirmation": {
+              "actor_id": "DUTY-01",
+              "actor_role": "first_duty_officer",
+              "credential": "real",
+              "transition_id": "recert-first-duty-real-confirm",
+              "emits": [
+                "first_duty_real_confirmation_verified"
+              ],
+              "verified": true
+            },
+            "receipt_id": "RCPT-0001",
+            "completed_steps": [
+              "发出保护观察",
+              "接上训练物",
+              "实际确认",
+              "打开下一罩",
+              "完成指定训练"
+            ],
+            "remaining_steps": []
+          }
+        ]
+      },
+      {
+        "applicant_id": "A-INFLIGHT-42",
+        "name": "在途老流程申请人",
+        "order_id": "O-INFLIGHT-OLD-42",
+        "status": "completed",
+        "trainings": [
+          {
+            "course_id": "COURSE-OLD-INFLIGHT-MIDWAY",
+            "method": "adapter",
+            "hood_ids": [
+              "H1",
+              "H2"
+            ],
+            "confirmation": {
+              "actor_id": "DUTY-01",
+              "actor_role": "first_duty_officer",
+              "credential": "real",
+              "verified_at": "2026-12-02T16:20:00+08:00",
+              "observable": "first_duty_real_confirmation_verified",
+              "ledger_ref": "TRAIN-LEDGER-CONF-42",
+              "readable": true
+            },
+            "receipt_id": "RCPT-0004",
+            "completed_steps": [
+              "protection_observe",
+              "attach_training_object",
+              "actual_confirm:first_duty_officer:real",
+              "在末层独立旧确认下打开主罩",
+              "完成适配接走的老课"
+            ],
+            "remaining_steps": []
+          }
+        ]
+      },
+      {
+        "applicant_id": "A-DUAL-09",
+        "name": "双罩独立训练已签单申请人",
+        "order_id": "O-DUAL-SIGNED-7",
+        "status": "completed",
+        "trainings": [
+          {
+            "track_id": "DUAL-A",
+            "course_id": "COURSE-DUAL-INDEPENDENT-SIGNED:DUAL-A",
+            "training_code": "TRAIN-PROT-ALARM",
+            "training_name": "保护观察与报警处置",
+            "hood_id": "H1",
+            "confirmation_actor_id": "DUTY-02",
+            "receipt_id": "RCPT-0002",
+            "completed_steps": [
+              "发出保护观察",
+              "接上训练物",
+              "实际确认",
+              "打开下一罩",
+              "完成指定训练"
+            ],
+            "remaining_steps": []
+          },
+          {
+            "track_id": "DUAL-B",
+            "course_id": "COURSE-DUAL-INDEPENDENT-SIGNED:DUAL-B",
+            "training_code": "TRAIN-HOOD-RESET",
+            "training_name": "罩体开启与训练物复位",
+            "hood_id": "H2",
+            "confirmation_actor_id": "DUTY-01",
+            "receipt_id": "RCPT-0003",
+            "completed_steps": [
+              "发出保护观察",
+              "接上训练物",
+              "实际确认",
+              "打开下一罩",
+              "完成指定训练"
+            ],
+            "remaining_steps": []
+          }
+        ]
+      }
+    ],
+    "resource_final": {
+      "run_at": "2026-12-03T09:30:00+08:00",
+      "hoods": [
+        {
+          "id": "H0-EXTRA",
+          "label": "额外验证罩",
+          "status": "occupied",
+          "ticket_id": null,
+          "occupied_by": "P-OTHER-SIGNED-13"
+        },
+        {
+          "id": "H1",
+          "label": "1号柜罩",
+          "status": "free",
+          "ticket_id": null
+        },
+        {
+          "id": "H2",
+          "label": "2号柜罩",
+          "status": "free",
+          "ticket_id": null
+        }
+      ],
+      "training_objects": [
+        {
+          "id": "OBJ-NORMAL-01",
+          "label": "正常单训练物01",
+          "inserted": true,
+          "ticket_id": "T-NORMAL-OK"
+        },
+        {
+          "id": "OBJ-INFLIGHT-07",
+          "label": "在途老课训练物07",
+          "inserted": true,
+          "ticket_id": "T-INFLIGHT-42"
+        },
+        {
+          "id": "OBJ-DUAL-A-11",
+          "label": "双罩A轨训练物11",
+          "inserted": true,
+          "ticket_id": "T-DUAL-9-A"
+        },
+        {
+          "id": "OBJ-DUAL-B-12",
+          "label": "双罩B轨训练物12",
+          "inserted": true,
+          "ticket_id": "T-DUAL-9-B"
+        }
+      ],
+      "allocations": [
+        {
+          "hood_id": "H0-EXTRA",
+          "ticket_id": "T-NORMAL-OK",
+          "reason": "open:open_next_hood",
+          "allocated_at": "2026-12-03T09:30:00+08:00"
+        },
+        {
+          "hood_id": "H1",
+          "ticket_id": "T-DUAL-9-A",
+          "reason": "open:open_next_hood",
+          "allocated_at": "2026-12-03T09:30:00+08:00"
+        },
+        {
+          "hood_id": "H2",
+          "ticket_id": "T-DUAL-9-B",
+          "reason": "open:open_next_hood",
+          "allocated_at": "2026-12-03T09:30:00+08:00"
+        },
+        {
+          "hood_id": "H2",
+          "ticket_id": "T-INFLIGHT-42",
+          "reason": "adapter_guard_second_hood",
+          "allocated_at": "2026-12-03T09:30:00+08:00"
+        },
+        {
+          "hood_id": "H1",
+          "ticket_id": "T-INFLIGHT-42",
+          "reason": "open:open_next_hood",
+          "allocated_at": "2026-12-03T09:30:00+08:00"
+        }
+      ],
+      "practices": [
+        {
+          "practice_id": "P-OTHER-SIGNED-13",
+          "title": "另一已签练习",
+          "hood_ids": [
+            "H0-EXTRA"
+          ]
+        }
+      ],
+      "receipt_count": 4,
+      "receipt_ids": [
+        "RCPT-0001",
+        "RCPT-0002",
+        "RCPT-0003",
+        "RCPT-0004"
+      ]
+    },
+    "tradeoff": "适配法可接走不能重录的老课并保留末层独立旧确认，但在该冲突现场需要 H1+H2 两套罩；因此必须等双罩单释放后才能续走。"
+  },
+  "overall_ok": true
+}

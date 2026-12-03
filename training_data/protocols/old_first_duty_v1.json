@@ -1,0 +1,75 @@
+{
+  "id": "old_first_duty_v1",
+  "name": "旧训练箱课程协议：第一位值班员真确认",
+  "model": "TB-OLD-A1",
+  "version": "1.0.0",
+  "language": "zh-CN",
+  "initial": "idle",
+  "safety_contract": "打开下一罩之前，必须读到第一位值班员的真实身份确认；监控员或任何无角色确认不得代替。",
+  "states": {
+    "idle": {"label": "待机", "terminal": false},
+    "protection_observed": {"label": "保护观察已发出", "terminal": false},
+    "object_attached": {"label": "训练物已接上，等待确认", "terminal": false},
+    "first_duty_confirmed": {"label": "第一位值班员真确认已核验", "terminal": false},
+    "next_hood_open": {"label": "下一罩已打开", "terminal": false},
+    "completed": {"label": "指定训练完成", "terminal": true}
+  },
+  "transitions": [
+    {
+      "id": "old-emit-protection-observation",
+      "from": "idle",
+      "to": "protection_observed",
+      "kind": "public",
+      "action": "protection_observe",
+      "title": "发出保护观察",
+      "actor_roles": ["system"],
+      "credentials": ["not_applicable"],
+      "emits": ["protection_observation_issued"]
+    },
+    {
+      "id": "old-attach-training-object",
+      "from": "protection_observed",
+      "to": "object_attached",
+      "kind": "public",
+      "action": "attach_training_object",
+      "title": "接上训练物",
+      "actor_roles": ["instructor"],
+      "credentials": ["not_applicable"],
+      "emits": ["training_object_attached"]
+    },
+    {
+      "id": "old-first-duty-real-confirm",
+      "from": "object_attached",
+      "to": "first_duty_confirmed",
+      "kind": "public",
+      "action": "actual_confirm",
+      "title": "第一位值班员实际确认",
+      "actor_roles": ["first_duty_officer"],
+      "credentials": ["real"],
+      "emits": ["first_duty_real_confirmation_verified"]
+    },
+    {
+      "id": "old-open-next-hood",
+      "from": "first_duty_confirmed",
+      "to": "next_hood_open",
+      "kind": "public",
+      "action": "open_next_hood",
+      "title": "打开下一罩",
+      "actor_roles": ["first_duty_officer"],
+      "credentials": ["real"],
+      "needs_hoods": 1,
+      "emits": ["next_hood_opened"]
+    },
+    {
+      "id": "old-complete-training",
+      "from": "next_hood_open",
+      "to": "completed",
+      "kind": "public",
+      "action": "complete_training",
+      "title": "完成指定训练",
+      "actor_roles": ["instructor"],
+      "credentials": ["not_applicable"],
+      "emits": ["specified_training_completed"]
+    }
+  ]
+}

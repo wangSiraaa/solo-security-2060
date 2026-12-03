@@ -1,0 +1,28 @@
+{
+  "name": "旧动作语言 -> 老师增填异名图 的可观察对应",
+  "direction": "old_first_duty_v1 -> teacher_alt_course_v3",
+  "action_map": {
+    "protection_observe": "send_protection_observation",
+    "attach_training_object": "connect_training_object",
+    "actual_confirm": "perform_actual_confirmation",
+    "open_next_hood": "open_cover",
+    "complete_training": "finish_designated_training"
+  },
+  "role_map": {
+    "first_duty_officer": "duty_officer_first",
+    "monitor": "monitor_role",
+    "instructor": "instructor_role",
+    "system": "system"
+  },
+  "credential_map": {
+    "real": "actual",
+    "not_applicable": "not_applicable"
+  },
+  "observable_map": {
+    "protection_observation_issued": "protection_observation_sent",
+    "training_object_attached": "training_object_connected",
+    "first_duty_real_confirmation_verified": "duty_confirmation_checked",
+    "next_hood_opened": "cover_opened",
+    "specified_training_completed": "designated_training_finished"
+  }
+}
